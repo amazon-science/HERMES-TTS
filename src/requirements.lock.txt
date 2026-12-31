@@ -129,7 +129,7 @@ fastar==0.11.0
     #   fastapi-cloud-cli
 fastrlock==0.8.3
     # via cupy-cuda12x
-filelock==3.29.7
+filelock==4.3.0
     # via
     #   datasets
     #   huggingface-hub
