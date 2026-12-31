@@ -109,7 +109,7 @@ distlib==0.4.3
     # via virtualenv
 distro==1.9.0
     # via openai
-dnspython==2.8.0
+dnspython==2.9.2
     # via email-validator
 einops==0.8.2
     # via vllm
