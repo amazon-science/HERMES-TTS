@@ -622,7 +622,7 @@ tqdm==4.68.4
     #   peft
     #   transformers
     #   vllm
-transformers==4.57.6
+transformers==5.25.0
     # via
     #   -r requirements.in
     #   compressed-tensors
