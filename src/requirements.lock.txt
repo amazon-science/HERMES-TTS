@@ -698,7 +698,7 @@ watchfiles==1.2.0
     #   vllm
 websockets==16.0
     # via uvicorn
-werkzeug==3.1.8
+werkzeug==3.1.9
     # via tensorboard
 wrapt==2.2.2
     # via smart-open
