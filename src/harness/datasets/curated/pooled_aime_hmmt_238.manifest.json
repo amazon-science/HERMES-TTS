@@ -1,0 +1,50 @@
+{
+ "counts": {
+  "aime": 90,
+  "answer_verified": 238,
+  "by_source": {
+   "HuggingFaceH4/aime_2024": 30,
+   "MathArena/aime_2026": 30,
+   "MathArena/hmmt_feb_2023": 29,
+   "MathArena/hmmt_feb_2024": 29,
+   "MathArena/hmmt_feb_2025": 30,
+   "MathArena/hmmt_feb_2026": 30,
+   "MathArena/hmmt_nov_2025": 30,
+   "yentinglin/aime_2025": 30
+  },
+  "by_split": {
+   "aime_2024": 30,
+   "aime_2025": 30,
+   "aime_2026": 30,
+   "hmmt_feb_2023": 29,
+   "hmmt_feb_2024": 29,
+   "hmmt_feb_2025": 30,
+   "hmmt_feb_2026": 30,
+   "hmmt_nov_2025": 30
+  },
+  "by_topic": {
+   "algebra": 43,
+   "combinatorics_probability": 79,
+   "geometry": 75,
+   "number_theory": 41
+  },
+  "hmmt": 148
+ },
+ "derived_from": [
+  "harness/datasets/curated/aime_validation_v1.json",
+  "harness/datasets/curated/hmmt_validation_v1.json"
+ ],
+ "format_version": 1,
+ "generated_by": "python benchmarks/make_pooled_manifest.py",
+ "name": "pooled_aime_hmmt_238",
+ "notes": [
+  "The pooled panel behind every avg@16 in the paper: 90 AIME + 148 HMMT problems.",
+  "Golds and statements carry the per-source corrections recorded in the two parent manifests; `answer_verified` counts rows whose gold was independently re-derived.",
+  "Problem statements originate from the upstream HuggingFace datasets named in `by_source` and remain under their own licences."
+ ],
+ "output": {
+  "path": "harness/datasets/curated/pooled_aime_hmmt_238.json",
+  "rows": 238,
+  "sha256": "d068ee718221029da67152bc475a18f9138ed661dc620d5cc755990b822629cc"
+ }
+}

@@ -1,0 +1,36 @@
+# accelerate FSDP config for full fine-tuning Qwen3-4B on 8x A100-40GB.
+# Full-shard (ZeRO-3-equivalent) + transformer-layer wrap keeps the 4B + optimizer states
+# + 8K-token activations within 40GB.
+compute_environment: LOCAL_MACHINE
+distributed_type: FSDP
+downcast_bf16: 'no'
+machine_rank: 0
+main_training_function: main
+mixed_precision: bf16
+num_machines: 1
+num_processes: 8
+rdzv_backend: static
+same_network: true
+use_cpu: false
+fsdp_config:
+  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP
+  fsdp_transformer_layer_cls_to_wrap: Qwen3DecoderLayer
+  fsdp_sharding_strategy: FULL_SHARD
+  # FULL_STATE_DICT (not SHARDED): affects ONLY save/load, not training-time sharding (that's
+  # fsdp_sharding_strategy above). With FSDP1+FULL, trainer.save_model gathers weights
+  # incrementally per layer to CPU on rank0 (peak GPU spike ~1.5GB, the tied embedding) and
+  # writes a consolidated from_pretrained-loadable checkpoint (config.json + model.safetensors +
+  # tokenizer). SHARDED_STATE_DICT does a GPU-side dist_cp.save that OOMs the 40GB A100s for
+  # DPO/RPO (resident FSDP ref model).
+  fsdp_state_dict_type: FULL_STATE_DICT
+  # CPU-offload params+grads+optimizer step. Needed for the DPO/RPO pair arms: they forward
+  # chosen+rejected (2x sequences ~5.6K tokens) PLUS a resident FSDP reference model, and RPO's
+  # sft loss term materializes a full-vocab (151936) fp32 cross-entropy over chosen assistant
+  # tokens; together these OOM the 40GB A100s in the backward pass. Offload moves optimizer states
+  # (~4GB/rank), params and grads to CPU. Numerically identical; cost is step-time (~1.5-3x).
+  # RFT fits without it (configs/fsdp_rft_nooffload.yaml).
+  fsdp_offload_params: true
+  fsdp_use_orig_params: true
+  fsdp_cpu_ram_efficient_loading: true
+  fsdp_sync_module_states: true
+  fsdp_activation_checkpointing: true

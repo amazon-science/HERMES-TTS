@@ -1,0 +1,1691 @@
+{
+  "version": "v3+8be225d17b",
+  "note": "Compiled meta-harness L3/L2/L1 prompts for RL curriculum, with a has_digest axis ({problem} vs {problem}+{previous_attempts} turn-0). Spec names are namespaced 'rl_' and are NOT the identically-named library.SPECS harnesses (those carry rolling_cache + digest enabled). Built by rl/curriculum/build_artifact.py; do not hand-edit -- rebuild instead, and check provenance.compiler_prompt_hash.",
+  "provenance": {
+    "compiler_prompt_hash": "8be225d17bf73cb400c057d1ee45f38a11910358b772555b03d794fb0c407b0a",
+    "compiler_prompt_hash_recipe": "sha256(json.dumps({emitted_spec_name: sorted(compiled.all_prompt_texts().items())}, sort_keys=True, separators=(',',':'), ensure_ascii=False)) over every emitted spec; mirrors the same digest in meta_harness/generate_meta.py. spec_id is BLIND to prompt-text drift (spec.py:175,181-196) and must never be used as the guard.",
+    "declare_strategy": false,
+    "meta_harness_dir": "src/meta_harness",
+    "meta_harness_source_sha256": {
+      "compiler.py": "d36a25a423fb395211c35a237442dae80e948b01a2b28fceea6d115334acf129",
+      "library.py": "6ad271c4b23e2c8028bc3558b327992353d7852c9fe52fefc11ef8cef8c95066",
+      "strategies.py": "bf48198de3fa19aa46d1e63123637e9d04afe4157cd23d9a0c4414f8e471d26c",
+      "spec.py": "b63aa094aeae6727bf995e7517fbf750ec7ab764c879a1c709e2baefccbdf83f",
+      "adapters.py": "11f3fac444386611eb8bda04c65aea3f5dcfd1c99712f41c705480a3956ef565"
+    },
+    "meta_harness_git": {
+      "commit": "1085ccae07bd1126c9237ea8cdfd7f3d3d862345",
+      "branch": "oss-refactor",
+      "dirty": false,
+      "dirty_paths": [],
+      "last_commit_touching_meta_harness": "54f2d73e95913f9fa02f5b968ad5438819b1dc9c 2026-09-19T09:11:16+00:00"
+    },
+    "builder": "rl/curriculum/build_artifact.py",
+    "builder_version": "3.0.0",
+    "argv": [
+      "rl/curriculum/build_artifact.py",
+      "--no-declare",
+      "--out",
+      "rl/curriculum/artifacts/curriculum_prompts_v4nd.json"
+    ],
+    "built_at_utc": "2026-10-01T16:26:39+00:00",
+    "python": "3.12.12",
+    "n_specs": 28,
+    "spec_names": [
+      "rl_l1_3step_sv",
+      "rl_l1_3step_sv_digest",
+      "rl_l1_4step_ss",
+      "rl_l1_4step_ss_digest",
+      "rl_l2_3step_ss",
+      "rl_l2_3step_ss_digest",
+      "rl_l2_3step_sv",
+      "rl_l2_3step_sv_digest",
+      "rl_l2_4step_ss",
+      "rl_l2_4step_ss_digest",
+      "rl_l2_4step_sv",
+      "rl_l2_4step_sv_digest",
+      "rl_l2_4step_vs",
+      "rl_l2_4step_vs_digest",
+      "rl_l2_4step_vv",
+      "rl_l2_4step_vv_digest",
+      "rl_l3_3step_ss",
+      "rl_l3_3step_ss_digest",
+      "rl_l3_3step_sv",
+      "rl_l3_3step_sv_digest",
+      "rl_l3_4step_ss",
+      "rl_l3_4step_ss_digest",
+      "rl_l3_4step_sv",
+      "rl_l3_4step_sv_digest",
+      "rl_l3_4step_vs",
+      "rl_l3_4step_vs_digest",
+      "rl_l3_4step_vv",
+      "rl_l3_4step_vv_digest"
+    ],
+    "system_prompt_sha256": "15288bede2e640c3228a9848fb06e6d85486d8345c1f7b8e170a715510287650",
+    "system_prompt_chars": 1639,
+    "name_prefix": "rl_",
+    "rl_overrides": {
+      "start_context": "none | rolling_cache (_digest variants)",
+      "digest_pass_enabled": false,
+      "depth": 1,
+      "fanout": [
+        1,
+        3
+      ]
+    },
+    "determinism_note": "compiler_prompt_hash is a pure function of the meta_harness source and is stable across rebuilds. The artifact FILE bytes are not (built_at_utc/argv vary) -- compare compiler_prompt_hash, never the file digest."
+  },
+  "system_prompt": "You are a meta-agent for solving math problems. You solve by DELEGATING to subagents, not by deriving solutions inline. You proceed in steps and have two actions:\n\n1. Delegate: write one or more lines of the form \"TASK: <self-contained task>\" (1–3 per step). Each task is executed by a subagent that sees ONLY that task text and replies with a short report; subagents cannot see the problem, your conversation, or each other, so every task must contain everything needed to execute it. The reports arrive in your next step.\n2. Return: when you are done, write \"### RETURN\" on its own line, followed by your final answer. Put the answer in \\boxed{}. This ends the episode.\n\nYou may compare, select, or briefly combine conclusions explicitly stated by subagents, but do not derive new solutions yourself. Use subagent results critically; agreement alone does not establish correctness.\nAlways provide the best provisional answer. Put it in \\boxed{}. Exception: do not guess before delegating. On the first step you have no subagent results, so delegate without stating an answer; only from the step after results arrive should you end each step with your current best answer.\n\nDelegation serves two purposes. Search: make progress on the problem (decompose it into subproblems, or have subagents solve the full problem independently using either different named approaches or no prescribed approach). Verify: check the current answer (recheck it with targeted checks, verify the assumptions and intermediate steps supporting it, or reconcile disagreeing candidates). Each step's instruction tells you which specific strategies are available.",
+  "specs": {
+    "rl_l3_3step_sv": {
+      "level": "L3",
+      "n_steps": 3,
+      "shape_tag": "sv",
+      "has_digest": false,
+      "spec_id": "42f34b91",
+      "behavior_id": "b1_38a11afa",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_3step_sv",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_3step_ss": {
+      "level": "L3",
+      "n_steps": 3,
+      "shape_tag": "ss",
+      "has_digest": false,
+      "spec_id": "195a0dbc",
+      "behavior_id": "b1_f4c609ae",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_3step_ss",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_ss": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "ss",
+      "has_digest": false,
+      "spec_id": "a31bf633",
+      "behavior_id": "b1_83694d59",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_ss",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_sv": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "sv",
+      "has_digest": false,
+      "spec_id": "c53b502b",
+      "behavior_id": "b1_68ba0c26",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_sv",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_vs": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "vs",
+      "has_digest": false,
+      "spec_id": "ee8c5d80",
+      "behavior_id": "b1_047494f2",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_vs",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_vv": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "vv",
+      "has_digest": false,
+      "spec_id": "6b77de54",
+      "behavior_id": "b1_6a302908",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_vv",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_3step_sv": {
+      "level": "L2",
+      "n_steps": 3,
+      "shape_tag": "sv",
+      "has_digest": false,
+      "spec_id": "8c357f8f",
+      "behavior_id": "b1_1c9e5499",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_3step_sv",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_3step_ss": {
+      "level": "L2",
+      "n_steps": 3,
+      "shape_tag": "ss",
+      "has_digest": false,
+      "spec_id": "4dcd36cf",
+      "behavior_id": "b1_4d77ed12",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_3step_ss",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_ss": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "ss",
+      "has_digest": false,
+      "spec_id": "d31813cb",
+      "behavior_id": "b1_52caf777",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_ss",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_sv": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "sv",
+      "has_digest": false,
+      "spec_id": "7df217f3",
+      "behavior_id": "b1_225d026f",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_sv",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_vs": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "vs",
+      "has_digest": false,
+      "spec_id": "563b6f12",
+      "behavior_id": "b1_4a81ad68",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_vs",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_vv": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "vv",
+      "has_digest": false,
+      "spec_id": "63e9d7de",
+      "behavior_id": "b1_9bbab46b",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_vv",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l1_3step_sv": {
+      "level": "L1",
+      "n_steps": 3,
+      "shape_tag": "sv",
+      "has_digest": false,
+      "spec_id": "2ad8cfff",
+      "behavior_id": "b1_8c3487a9",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l1_3step_sv",
+      "turns": [
+        {
+          "label": "open",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "open",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l1_4step_ss": {
+      "level": "L1",
+      "n_steps": 4,
+      "shape_tag": "ss",
+      "has_digest": false,
+      "spec_id": "2679ef31",
+      "behavior_id": "b1_91cc42b2",
+      "start_context_kind": "none",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l1_4step_ss",
+      "turns": [
+        {
+          "label": "open",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "problem"
+          ]
+        },
+        {
+          "label": "open",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "open",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_3step_sv_digest": {
+      "level": "L3",
+      "n_steps": 3,
+      "shape_tag": "sv",
+      "has_digest": true,
+      "spec_id": "a530b8ad",
+      "behavior_id": "b1_08b7f57c",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_3step_sv_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_3step_ss_digest": {
+      "level": "L3",
+      "n_steps": 3,
+      "shape_tag": "ss",
+      "has_digest": true,
+      "spec_id": "1c21db4c",
+      "behavior_id": "b1_b5cc31ae",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_3step_ss_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_ss_digest": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "ss",
+      "has_digest": true,
+      "spec_id": "d30add6e",
+      "behavior_id": "b1_3a116f41",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_ss_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_sv_digest": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "sv",
+      "has_digest": true,
+      "spec_id": "81f09931",
+      "behavior_id": "b1_48331a7a",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_sv_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_vs_digest": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "vs",
+      "has_digest": true,
+      "spec_id": "9d64ec1f",
+      "behavior_id": "b1_4f0dd93b",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_vs_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l3_4step_vv_digest": {
+      "level": "L3",
+      "n_steps": 4,
+      "shape_tag": "vv",
+      "has_digest": true,
+      "spec_id": "3203bd12",
+      "behavior_id": "b1_a64fb075",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l3_4step_vv_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Break the problem into 1–3 independent subproblems that can be solved in parallel.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nUse this delegation strategy: Ask 1–3 subagents to verify the current boxed answer using independent targeted checks.\nGenerate 1–3 tasks, based on the strategy above. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_3step_sv_digest": {
+      "level": "L2",
+      "n_steps": 3,
+      "shape_tag": "sv",
+      "has_digest": true,
+      "spec_id": "89fd228d",
+      "behavior_id": "b1_9d8f8039",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_3step_sv_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_3step_ss_digest": {
+      "level": "L2",
+      "n_steps": 3,
+      "shape_tag": "ss",
+      "has_digest": true,
+      "spec_id": "6988393e",
+      "behavior_id": "b1_f4f79d99",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_3step_ss_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_ss_digest": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "ss",
+      "has_digest": true,
+      "spec_id": "8532e23b",
+      "behavior_id": "b1_0d757ac2",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_ss_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_sv_digest": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "sv",
+      "has_digest": true,
+      "spec_id": "c621cdb6",
+      "behavior_id": "b1_7708ff80",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_sv_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_vs_digest": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "vs",
+      "has_digest": true,
+      "spec_id": "78f986da",
+      "behavior_id": "b1_7f6661b7",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_vs_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "search",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l2_4step_vv_digest": {
+      "level": "L2",
+      "n_steps": 4,
+      "shape_tag": "vv",
+      "has_digest": true,
+      "spec_id": "06c07669",
+      "behavior_id": "b1_c5f906ae",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l2_4step_vv_digest",
+      "turns": [
+        {
+          "label": "search",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and requested output.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "verify",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l1_3step_sv_digest": {
+      "level": "L1",
+      "n_steps": 3,
+      "shape_tag": "sv",
+      "has_digest": true,
+      "spec_id": "60b9e20e",
+      "behavior_id": "b1_96cf47c7",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l1_3step_sv_digest",
+      "turns": [
+        {
+          "label": "open",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "open",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    },
+    "rl_l1_4step_ss_digest": {
+      "level": "L1",
+      "n_steps": 4,
+      "shape_tag": "ss",
+      "has_digest": true,
+      "spec_id": "235b818b",
+      "behavior_id": "b1_94c212c4",
+      "start_context_kind": "rolling_cache",
+      "digest_pass_enabled": false,
+      "library_spec_name": "l1_4step_ss_digest",
+      "turns": [
+        {
+          "label": "open",
+          "kind": "first",
+          "action": "delegate",
+          "answering": false,
+          "max_tasks": 3,
+          "template": "### PROBLEM\n{problem}\n\n### PRIOR WORK SUMMARY\n{previous_attempts}\n\nIf a summary of prior work is shown above, you may build on it, verify it, or start fresh; otherwise start from the problem.\n\n### INSTRUCTIONS\nDelegate the work for this step; do not solve it inline. You have no subagent results yet, so do not state a boxed answer on this step.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "previous_attempts",
+            "problem"
+          ]
+        },
+        {
+          "label": "open",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "open",
+          "kind": "continue",
+          "action": "delegate",
+          "answering": true,
+          "max_tasks": 3,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nAlways provide the best provisional answer. Put it in \\boxed{}.\nUse at most two concise lines to justify the current answer.\nWrite one concise first-person sentence explaining why the selected tasks are useful.\nGenerate 1–3 tasks using one or more strategies from ### STRATEGIES. Each task must be independently executable and fully self-contained. Include the complete problem or all relevant context, values, assumptions, and -- when the task checks a candidate answer -- that answer and the exact claim to verify. State candidate answers inside tasks in plain text; never use \\boxed{} inside a task.\n\n### STRATEGIES\nAsk 1–3 subagents to:\n- solve independent subproblems obtained by decomposing the original problem; or\n- solve the full problem independently using different named approaches; or\n- solve the full problem independently using the same task and no prescribed approach; or\n- verify the current boxed answer using independent targeted checks; or\n- independently verify the assumptions and intermediate steps supporting the current boxed answer; or\n- resolve the disagreement between the candidate answers and identify the source of the discrepancy.\n\n### OUTPUT\n\n### ANSWER\n\n<at most two concise lines>\n\n\\boxed{<current best answer>}\n\n<one concise first-person sentence>\n\n### TASKS\n\nWrite one task per line. Begin each line with \"TASK:\".\n\nTASK: <self-contained task>\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        },
+        {
+          "label": "report",
+          "kind": "continue",
+          "action": "return",
+          "answering": true,
+          "max_tasks": 0,
+          "template": "### SUBAGENT RESULTS\n{subagent_results}\n\n### INSTRUCTIONS\nUpdate the current best answer using the conversation and subagent results. Compare, select, or briefly combine findings stated by subagents.\nYou may perform the simple calculations needed to combine the subagent results into the final answer.\nDo not delegate additional tasks.\nBegin your reply with \"### RETURN\" on its own line (write the marker literally, even when you are confident), then at most two concise lines and your final answer. Put the answer in \\boxed{}.\n\n### OUTPUT\n\n### RETURN\n\n<at most two concise lines>\n\n\\boxed{<final answer>}\n",
+          "placeholders": [
+            "subagent_results"
+          ]
+        }
+      ]
+    }
+  },
+  "by_level": {
+    "L3": [
+      "rl_l3_3step_ss",
+      "rl_l3_3step_sv",
+      "rl_l3_4step_ss",
+      "rl_l3_4step_sv",
+      "rl_l3_4step_vs",
+      "rl_l3_4step_vv"
+    ],
+    "L2": [
+      "rl_l2_3step_ss",
+      "rl_l2_3step_sv",
+      "rl_l2_4step_ss",
+      "rl_l2_4step_sv",
+      "rl_l2_4step_vs",
+      "rl_l2_4step_vv"
+    ],
+    "L1": [
+      "rl_l1_3step_sv",
+      "rl_l1_4step_ss"
+    ]
+  },
+  "by_level_steps": {
+    "L3:3": [
+      "rl_l3_3step_ss",
+      "rl_l3_3step_sv"
+    ],
+    "L3:3:digest": [
+      "rl_l3_3step_ss_digest",
+      "rl_l3_3step_sv_digest"
+    ],
+    "L3:4": [
+      "rl_l3_4step_ss",
+      "rl_l3_4step_sv",
+      "rl_l3_4step_vs",
+      "rl_l3_4step_vv"
+    ],
+    "L3:4:digest": [
+      "rl_l3_4step_ss_digest",
+      "rl_l3_4step_sv_digest",
+      "rl_l3_4step_vs_digest",
+      "rl_l3_4step_vv_digest"
+    ],
+    "L2:3": [
+      "rl_l2_3step_ss",
+      "rl_l2_3step_sv"
+    ],
+    "L2:3:digest": [
+      "rl_l2_3step_ss_digest",
+      "rl_l2_3step_sv_digest"
+    ],
+    "L2:4": [
+      "rl_l2_4step_ss",
+      "rl_l2_4step_sv",
+      "rl_l2_4step_vs",
+      "rl_l2_4step_vv"
+    ],
+    "L2:4:digest": [
+      "rl_l2_4step_ss_digest",
+      "rl_l2_4step_sv_digest",
+      "rl_l2_4step_vs_digest",
+      "rl_l2_4step_vv_digest"
+    ],
+    "L1:3": [
+      "rl_l1_3step_sv"
+    ],
+    "L1:3:digest": [
+      "rl_l1_3step_sv_digest"
+    ],
+    "L1:4": [
+      "rl_l1_4step_ss"
+    ],
+    "L1:4:digest": [
+      "rl_l1_4step_ss_digest"
+    ]
+  },
+  "dedup": [
+    {
+      "dropped": "rl_l1_3step_ss",
+      "same_as": "rl_l1_3step_sv"
+    },
+    {
+      "dropped": "rl_l1_4step_sv",
+      "same_as": "rl_l1_4step_ss"
+    },
+    {
+      "dropped": "rl_l1_4step_vs",
+      "same_as": "rl_l1_4step_ss"
+    },
+    {
+      "dropped": "rl_l1_4step_vv",
+      "same_as": "rl_l1_4step_ss"
+    },
+    {
+      "dropped": "rl_l1_3step_ss_digest",
+      "same_as": "rl_l1_3step_sv_digest"
+    },
+    {
+      "dropped": "rl_l1_4step_sv_digest",
+      "same_as": "rl_l1_4step_ss_digest"
+    },
+    {
+      "dropped": "rl_l1_4step_vs_digest",
+      "same_as": "rl_l1_4step_ss_digest"
+    },
+    {
+      "dropped": "rl_l1_4step_vv_digest",
+      "same_as": "rl_l1_4step_ss_digest"
+    }
+  ]
+}

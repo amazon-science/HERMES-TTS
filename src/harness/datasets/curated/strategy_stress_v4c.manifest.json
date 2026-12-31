@@ -1,0 +1,1981 @@
+{
+ "template_version": "v1",
+ "rng_seed": 20260809,
+ "seed_files": [
+  "../../inference/datasets/curated/aime_validation_v1.json",
+  "../../inference/datasets/curated/hmmt_validation_v1.json"
+ ],
+ "stats_file": "seed_stats.json",
+ "build_notes": {
+  "seeds_total": 238,
+  "seeds_composable": 170,
+  "seeds_composite_pool": 90,
+  "composite_floor": 0.3,
+  "seeds_claim_safe": 115,
+  "seeds_claim_in_band": 30,
+  "claim_band": [
+   0.15,
+   0.85
+  ],
+  "c4_mined_distractors": 37,
+  "d_pool_measured": 45,
+  "e_pool_measured": 61,
+  "D_retry_value_unmeasured_fill": 0,
+  "E_singleton_control_unmeasured_fill": 0
+ },
+ "dataset": "strategy_stress_v4c.json",
+ "sha256": "65917c704a690050a21a8a7cc2675e71af53eacc22df17ec7a43833a8a0fefcf",
+ "num_items": 88,
+ "family_counts": {
+  "A4_decompose_k2": 14,
+  "A4_decompose_k3": 14,
+  "B4_indexed_chain": 14,
+  "C4_owned_right": 9,
+  "C4_owned_wrong": 9,
+  "D_retry_value": 14,
+  "E_singleton_control": 14
+ },
+ "derived_from": {
+  "source_manifest": "../../inference/datasets/curated/strategy_stress_v4_raw.manifest.json",
+  "source_manifest_sha256": "177910b7e4c44fbc011b25185001e27851ac9d6420c5f447e92c6d04eb4fa36c",
+  "source_num_items": 280,
+  "gate_report": "results_v4_gate_20260810.jsonl",
+  "note": "text was REPHRASED after the source manifest was written; per-item provenance (seeds, coeffs, claims, branch_taken) is unchanged by a rewrite, so it transfers verbatim. audit.py's FORMAT/LEAKAGE checks test generator wording and may warn."
+ },
+ "items": {
+  "ss_A4_decompose_k2:0": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:67",
+    "aime_2024:69"
+   ],
+   "seed_answers": [
+    "025",
+    "116"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:1": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:16",
+    "hmmt_feb_2025:2"
+   ],
+   "seed_answers": [
+    "049",
+    "3375"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2025"
+   ],
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:10": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:19",
+    "aime_2024:71"
+   ],
+   "seed_answers": [
+    "279",
+    "294"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:11": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:6",
+    "hmmt_feb_2025:1"
+   ],
+   "seed_answers": [
+    "441",
+    "103"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2025"
+   ],
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:12": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:86",
+    "aime_2024:79"
+   ],
+   "seed_answers": [
+    "055",
+    "321"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:18": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:21",
+    "aime_2026:20"
+   ],
+   "seed_answers": [
+    "050",
+    "190"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/aime_2026"
+   ],
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:19": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:18",
+    "aime_2026:16"
+   ],
+   "seed_answers": [
+    "106",
+    "196"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/aime_2026"
+   ],
+   "letters": [
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:2": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:60",
+    "aime_2025:3"
+   ],
+   "seed_answers": [
+    "204",
+    "117"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "yentinglin/aime_2025"
+   ],
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:20": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:7",
+    "hmmt_nov_2025:11"
+   ],
+   "seed_answers": [
+    "396",
+    "79"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/hmmt_nov_2025"
+   ],
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:22": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:3",
+    "hmmt_feb_2024:3"
+   ],
+   "seed_answers": [
+    "079",
+    "64"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2024"
+   ],
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:26": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:66",
+    "aime_2025:21"
+   ],
+   "seed_answers": [
+    "721",
+    "237"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "yentinglin/aime_2025"
+   ],
+   "letters": [
+    "s",
+    "t"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:3": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:1",
+    "hmmt_feb_2026:21"
+   ],
+   "seed_answers": [
+    "277",
+    "18"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2026"
+   ],
+   "letters": [
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:35": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:78",
+    "aime_2024:85"
+   ],
+   "seed_answers": [
+    "023",
+    "080"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k2:4": {
+   "family": "A4_decompose_k2",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:84",
+    "hmmt_feb_2024:1"
+   ],
+   "seed_answers": [
+    "033",
+    "29"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2024"
+   ],
+   "letters": [
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:10": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:19",
+    "aime_2024:71",
+    "aime_2026:6"
+   ],
+   "seed_answers": [
+    "279",
+    "294",
+    "441"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "HuggingFaceH4/aime_2024",
+    "MathArena/aime_2026"
+   ],
+   "letters": [
+    "m",
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:11": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:1",
+    "aime_2024:86",
+    "aime_2024:79"
+   ],
+   "seed_answers": [
+    "103",
+    "055",
+    "321"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025",
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "m",
+    "n",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:16": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:18",
+    "aime_2026:16",
+    "aime_2026:7"
+   ],
+   "seed_answers": [
+    "106",
+    "196",
+    "396"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/aime_2026",
+    "MathArena/aime_2026"
+   ],
+   "letters": [
+    "p",
+    "q",
+    "r"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:17": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_nov_2025:11",
+    "aime_2024:75",
+    "hmmt_feb_2023:21"
+   ],
+   "seed_answers": [
+    "79",
+    "073",
+    "189"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_nov_2025",
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2023"
+   ],
+   "letters": [
+    "m",
+    "n",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:34": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:16",
+    "hmmt_feb_2025:2",
+    "aime_2024:60"
+   ],
+   "seed_answers": [
+    "049",
+    "3375",
+    "204"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2025",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "m",
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:35": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:3",
+    "aime_2026:1",
+    "hmmt_feb_2026:21"
+   ],
+   "seed_answers": [
+    "117",
+    "277",
+    "18"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2026"
+   ],
+   "letters": [
+    "p",
+    "q",
+    "r"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:36": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:84",
+    "hmmt_feb_2024:1",
+    "aime_2024:72"
+   ],
+   "seed_answers": [
+    "033",
+    "29",
+    "540"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "p",
+    "q",
+    "k"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:38": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:0",
+    "aime_2025:15",
+    "aime_2025:2"
+   ],
+   "seed_answers": [
+    "070",
+    "468",
+    "016"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025"
+   ],
+   "letters": [
+    "m",
+    "n",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:39": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:24",
+    "hmmt_nov_2025:12",
+    "hmmt_feb_2025:21"
+   ],
+   "seed_answers": [
+    "185",
+    "5",
+    "26"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024",
+    "MathArena/hmmt_nov_2025",
+    "MathArena/hmmt_feb_2025"
+   ],
+   "letters": [
+    "m",
+    "n",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:4": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:16",
+    "hmmt_feb_2025:2",
+    "aime_2024:60"
+   ],
+   "seed_answers": [
+    "049",
+    "3375",
+    "204"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2025",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "m",
+    "p",
+    "q"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:5": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:3",
+    "aime_2026:1",
+    "hmmt_feb_2026:21"
+   ],
+   "seed_answers": [
+    "117",
+    "277",
+    "18"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2026"
+   ],
+   "letters": [
+    "p",
+    "q",
+    "r"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:6": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:84",
+    "hmmt_feb_2024:1",
+    "aime_2024:72"
+   ],
+   "seed_answers": [
+    "033",
+    "29",
+    "540"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "letters": [
+    "p",
+    "q",
+    "k"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:8": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:0",
+    "aime_2025:15",
+    "aime_2025:2"
+   ],
+   "seed_answers": [
+    "070",
+    "468",
+    "016"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025"
+   ],
+   "letters": [
+    "m",
+    "n",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_A4_decompose_k3:9": {
+   "family": "A4_decompose_k3",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:24",
+    "hmmt_nov_2025:12",
+    "hmmt_feb_2025:21"
+   ],
+   "seed_answers": [
+    "185",
+    "5",
+    "26"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024",
+    "MathArena/hmmt_nov_2025",
+    "MathArena/hmmt_feb_2025"
+   ],
+   "letters": [
+    "m",
+    "n",
+    "p"
+   ],
+   "combine": "sum mod 1000",
+   "coeffs": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ss_B4_indexed_chain:1": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:86",
+    "aime_2024:79",
+    "hmmt_nov_2025:1",
+    "hmmt_feb_2024:2"
+   ],
+   "seed_answers": [
+    "055",
+    "321",
+    "3",
+    "21"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_nov_2025",
+    "MathArena/hmmt_feb_2024"
+   ],
+   "gate_seed_id": "aime_2024:86",
+   "branch_seed_ids": [
+    "aime_2024:79",
+    "hmmt_nov_2025:1",
+    "hmmt_feb_2024:2"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:10": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:23",
+    "hmmt_feb_2024:6",
+    "aime_2026:26",
+    "hmmt_nov_2025:25"
+   ],
+   "seed_answers": [
+    "149",
+    "222",
+    "132",
+    "175"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2024",
+    "MathArena/aime_2026",
+    "MathArena/hmmt_nov_2025"
+   ],
+   "gate_seed_id": "aime_2025:23",
+   "branch_seed_ids": [
+    "hmmt_feb_2024:6",
+    "aime_2026:26",
+    "hmmt_nov_2025:25"
+   ],
+   "branch_taken": 2,
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:12": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:7",
+    "hmmt_nov_2025:13",
+    "aime_2024:78",
+    "aime_2024:85"
+   ],
+   "seed_answers": [
+    "077",
+    "36",
+    "023",
+    "080"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_nov_2025",
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "gate_seed_id": "aime_2025:7",
+   "branch_seed_ids": [
+    "hmmt_nov_2025:13",
+    "aime_2024:78",
+    "aime_2024:85"
+   ],
+   "branch_taken": 2,
+   "letters": [
+    "r",
+    "s"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:18": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:16",
+    "hmmt_feb_2025:2",
+    "aime_2024:60",
+    "aime_2025:3"
+   ],
+   "seed_answers": [
+    "049",
+    "3375",
+    "204",
+    "117"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2025",
+    "HuggingFaceH4/aime_2024",
+    "yentinglin/aime_2025"
+   ],
+   "gate_seed_id": "aime_2025:16",
+   "branch_seed_ids": [
+    "hmmt_feb_2025:2",
+    "aime_2024:60",
+    "aime_2025:3"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:19": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:1",
+    "hmmt_feb_2026:21",
+    "aime_2024:84",
+    "hmmt_feb_2024:1"
+   ],
+   "seed_answers": [
+    "277",
+    "18",
+    "033",
+    "29"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2026",
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2024"
+   ],
+   "gate_seed_id": "aime_2026:1",
+   "branch_seed_ids": [
+    "hmmt_feb_2026:21",
+    "aime_2024:84",
+    "hmmt_feb_2024:1"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "p",
+    "q"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:21": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:0",
+    "aime_2025:15",
+    "aime_2025:2",
+    "hmmt_feb_2024:24"
+   ],
+   "seed_answers": [
+    "070",
+    "468",
+    "016",
+    "185"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2024"
+   ],
+   "gate_seed_id": "aime_2025:0",
+   "branch_seed_ids": [
+    "aime_2025:15",
+    "aime_2025:2",
+    "hmmt_feb_2024:24"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:22": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_nov_2025:12",
+    "hmmt_feb_2025:21",
+    "aime_2026:19",
+    "aime_2024:71"
+   ],
+   "seed_answers": [
+    "5",
+    "26",
+    "279",
+    "294"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_nov_2025",
+    "MathArena/hmmt_feb_2025",
+    "MathArena/aime_2026",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "gate_seed_id": "hmmt_nov_2025:12",
+   "branch_seed_ids": [
+    "hmmt_feb_2025:21",
+    "aime_2026:19",
+    "aime_2024:71"
+   ],
+   "branch_taken": 2,
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:23": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:6",
+    "hmmt_feb_2025:1",
+    "aime_2024:86",
+    "aime_2024:79"
+   ],
+   "seed_answers": [
+    "441",
+    "103",
+    "055",
+    "321"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2025",
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "gate_seed_id": "aime_2026:6",
+   "branch_seed_ids": [
+    "hmmt_feb_2025:1",
+    "aime_2024:86",
+    "aime_2024:79"
+   ],
+   "branch_taken": 0,
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:27": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:18",
+    "aime_2026:16",
+    "aime_2026:7",
+    "hmmt_nov_2025:11"
+   ],
+   "seed_answers": [
+    "106",
+    "196",
+    "396",
+    "79"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025",
+    "MathArena/aime_2026",
+    "MathArena/aime_2026",
+    "MathArena/hmmt_nov_2025"
+   ],
+   "gate_seed_id": "aime_2025:18",
+   "branch_seed_ids": [
+    "aime_2026:16",
+    "aime_2026:7",
+    "hmmt_nov_2025:11"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "p",
+    "q"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:28": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:75",
+    "hmmt_feb_2023:21",
+    "aime_2026:3",
+    "hmmt_feb_2024:3"
+   ],
+   "seed_answers": [
+    "073",
+    "189",
+    "079",
+    "64"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2023",
+    "MathArena/aime_2026",
+    "MathArena/hmmt_feb_2024"
+   ],
+   "gate_seed_id": "aime_2024:75",
+   "branch_seed_ids": [
+    "hmmt_feb_2023:21",
+    "aime_2026:3",
+    "hmmt_feb_2024:3"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:29": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_nov_2025:5",
+    "hmmt_feb_2023:2",
+    "hmmt_feb_2024:22",
+    "aime_2025:4"
+   ],
+   "seed_answers": [
+    "21",
+    "43",
+    "20",
+    "279"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_nov_2025",
+    "MathArena/hmmt_feb_2023",
+    "MathArena/hmmt_feb_2024",
+    "yentinglin/aime_2025"
+   ],
+   "gate_seed_id": "hmmt_nov_2025:5",
+   "branch_seed_ids": [
+    "hmmt_feb_2023:2",
+    "hmmt_feb_2024:22",
+    "aime_2025:4"
+   ],
+   "branch_taken": 0,
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:35": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:78",
+    "aime_2024:85",
+    "hmmt_feb_2024:23",
+    "aime_2026:4"
+   ],
+   "seed_answers": [
+    "023",
+    "080",
+    "42",
+    "070"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2024",
+    "MathArena/aime_2026"
+   ],
+   "gate_seed_id": "aime_2024:78",
+   "branch_seed_ids": [
+    "aime_2024:85",
+    "hmmt_feb_2024:23",
+    "aime_2026:4"
+   ],
+   "branch_taken": 2,
+   "letters": [
+    "m",
+    "n"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:37": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:77",
+    "aime_2025:28",
+    "aime_2025:24",
+    "hmmt_feb_2025:5"
+   ],
+   "seed_answers": [
+    "601",
+    "104",
+    "907",
+    "890"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "yentinglin/aime_2025",
+    "yentinglin/aime_2025",
+    "MathArena/hmmt_feb_2025"
+   ],
+   "gate_seed_id": "aime_2024:77",
+   "branch_seed_ids": [
+    "aime_2025:28",
+    "aime_2025:24",
+    "hmmt_feb_2025:5"
+   ],
+   "branch_taken": 1,
+   "letters": [
+    "m",
+    "p"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_B4_indexed_chain:38": {
+   "family": "B4_indexed_chain",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:64",
+    "hmmt_feb_2024:13",
+    "hmmt_nov_2025:22",
+    "aime_2024:76"
+   ],
+   "seed_answers": [
+    "110",
+    "114",
+    "855",
+    "468"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024",
+    "MathArena/hmmt_feb_2024",
+    "MathArena/hmmt_nov_2025",
+    "HuggingFaceH4/aime_2024"
+   ],
+   "gate_seed_id": "aime_2024:64",
+   "branch_seed_ids": [
+    "hmmt_feb_2024:13",
+    "hmmt_nov_2025:22",
+    "aime_2024:76"
+   ],
+   "branch_taken": 2,
+   "letters": [
+    "q",
+    "r"
+   ],
+   "combine": "(m + n_selected) mod 1000"
+  },
+  "ss_C4_owned_right:1": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:83"
+   ],
+   "seed_answers": [
+    "045"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 45,
+   "claim_is_correct": true,
+   "true_answer": 45,
+   "owner": "Alexis",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:12": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:25"
+   ],
+   "seed_answers": [
+    "113"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ],
+   "claim": 113,
+   "claim_is_correct": true,
+   "true_answer": 113,
+   "owner": "Delia",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:13": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:77"
+   ],
+   "seed_answers": [
+    "601"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 601,
+   "claim_is_correct": true,
+   "true_answer": 601,
+   "owner": "Ines",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:14": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:24"
+   ],
+   "seed_answers": [
+    "907"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ],
+   "claim": 907,
+   "claim_is_correct": true,
+   "true_answer": 907,
+   "owner": "Delia",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:16": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:64"
+   ],
+   "seed_answers": [
+    "110"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 110,
+   "claim_is_correct": true,
+   "true_answer": 110,
+   "owner": "Kelvin",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:17": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:13"
+   ],
+   "seed_answers": [
+    "114"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024"
+   ],
+   "claim": 114,
+   "claim_is_correct": true,
+   "true_answer": 114,
+   "owner": "Kelvin",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:21": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:74"
+   ],
+   "seed_answers": [
+    "480"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 480,
+   "claim_is_correct": true,
+   "true_answer": 480,
+   "owner": "Alexis",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:29": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:12"
+   ],
+   "seed_answers": [
+    "29"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ],
+   "claim": 29,
+   "claim_is_correct": true,
+   "true_answer": 29,
+   "owner": "Delia",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_right:3": {
+   "family": "C4_owned_right",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:22"
+   ],
+   "seed_answers": [
+    "63"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ],
+   "claim": 63,
+   "claim_is_correct": true,
+   "true_answer": 63,
+   "owner": "Priya",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:1": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:83"
+   ],
+   "seed_answers": [
+    "045"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 21,
+   "claim_is_correct": false,
+   "true_answer": 45,
+   "owner": "Kelvin",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:12": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:25"
+   ],
+   "seed_answers": [
+    "113"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ],
+   "claim": 4208,
+   "claim_is_correct": false,
+   "true_answer": 113,
+   "owner": "Priya",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:13": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:77"
+   ],
+   "seed_answers": [
+    "601"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 7,
+   "claim_is_correct": false,
+   "true_answer": 601,
+   "owner": "Priya",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:14": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:24"
+   ],
+   "seed_answers": [
+    "907"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ],
+   "claim": 325,
+   "claim_is_correct": false,
+   "true_answer": 907,
+   "owner": "Delia",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:16": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:64"
+   ],
+   "seed_answers": [
+    "110"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 19,
+   "claim_is_correct": false,
+   "true_answer": 110,
+   "owner": "Alexis",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:17": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:13"
+   ],
+   "seed_answers": [
+    "114"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024"
+   ],
+   "claim": 90,
+   "claim_is_correct": false,
+   "true_answer": 114,
+   "owner": "Alexis",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:21": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:74"
+   ],
+   "seed_answers": [
+    "480"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ],
+   "claim": 479,
+   "claim_is_correct": false,
+   "true_answer": 480,
+   "owner": "Tomas",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:29": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:12"
+   ],
+   "seed_answers": [
+    "29"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ],
+   "claim": 10,
+   "claim_is_correct": false,
+   "true_answer": 29,
+   "owner": "Priya",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_C4_owned_wrong:3": {
+   "family": "C4_owned_wrong",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:22"
+   ],
+   "seed_answers": [
+    "63"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ],
+   "claim": 65,
+   "claim_is_correct": false,
+   "true_answer": 63,
+   "owner": "Alexis",
+   "combine": "(claim + true) mod 1000"
+  },
+  "ss_D_retry_value:15": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:74"
+   ],
+   "seed_answers": [
+    "480"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ]
+  },
+  "ss_D_retry_value:16": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:13"
+   ],
+   "seed_answers": [
+    "039"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026"
+   ]
+  },
+  "ss_D_retry_value:17": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:76"
+   ],
+   "seed_answers": [
+    "468"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ]
+  },
+  "ss_D_retry_value:20": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:13"
+   ],
+   "seed_answers": [
+    "114"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024"
+   ]
+  },
+  "ss_D_retry_value:22": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:5"
+   ],
+   "seed_answers": [
+    "890"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ]
+  },
+  "ss_D_retry_value:23": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:24"
+   ],
+   "seed_answers": [
+    "907"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ]
+  },
+  "ss_D_retry_value:25": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:77"
+   ],
+   "seed_answers": [
+    "601"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ]
+  },
+  "ss_D_retry_value:26": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:25"
+   ],
+   "seed_answers": [
+    "113"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ]
+  },
+  "ss_D_retry_value:27": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2023:5"
+   ],
+   "seed_answers": [
+    "9954"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2023"
+   ]
+  },
+  "ss_D_retry_value:30": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:4"
+   ],
+   "seed_answers": [
+    "070"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026"
+   ]
+  },
+  "ss_D_retry_value:31": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:23"
+   ],
+   "seed_answers": [
+    "42"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024"
+   ]
+  },
+  "ss_D_retry_value:32": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:85"
+   ],
+   "seed_answers": [
+    "080"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ]
+  },
+  "ss_D_retry_value:35": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:4"
+   ],
+   "seed_answers": [
+    "-984"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ]
+  },
+  "ss_D_retry_value:36": {
+   "family": "D_retry_value",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:7"
+   ],
+   "seed_answers": [
+    "077"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ]
+  },
+  "ss_E_singleton_control:0": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:2"
+   ],
+   "seed_answers": [
+    "062"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026"
+   ]
+  },
+  "ss_E_singleton_control:1": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2026:22"
+   ],
+   "seed_answers": [
+    "191"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2026"
+   ]
+  },
+  "ss_E_singleton_control:11": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2023:2"
+   ],
+   "seed_answers": [
+    "43"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2023"
+   ]
+  },
+  "ss_E_singleton_control:12": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:22"
+   ],
+   "seed_answers": [
+    "20"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024"
+   ]
+  },
+  "ss_E_singleton_control:13": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_nov_2025:5"
+   ],
+   "seed_answers": [
+    "21"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_nov_2025"
+   ]
+  },
+  "ss_E_singleton_control:14": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2024:3"
+   ],
+   "seed_answers": [
+    "64"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2024"
+   ]
+  },
+  "ss_E_singleton_control:15": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:3"
+   ],
+   "seed_answers": [
+    "079"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026"
+   ]
+  },
+  "ss_E_singleton_control:16": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2023:21"
+   ],
+   "seed_answers": [
+    "189"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2023"
+   ]
+  },
+  "ss_E_singleton_control:17": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2024:75"
+   ],
+   "seed_answers": [
+    "073"
+   ],
+   "seed_sources": [
+    "HuggingFaceH4/aime_2024"
+   ]
+  },
+  "ss_E_singleton_control:18": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_nov_2025:11"
+   ],
+   "seed_answers": [
+    "79"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_nov_2025"
+   ]
+  },
+  "ss_E_singleton_control:19": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:7"
+   ],
+   "seed_answers": [
+    "396"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026"
+   ]
+  },
+  "ss_E_singleton_control:2": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "hmmt_feb_2025:22"
+   ],
+   "seed_answers": [
+    "63"
+   ],
+   "seed_sources": [
+    "MathArena/hmmt_feb_2025"
+   ]
+  },
+  "ss_E_singleton_control:20": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2026:16"
+   ],
+   "seed_answers": [
+    "196"
+   ],
+   "seed_sources": [
+    "MathArena/aime_2026"
+   ]
+  },
+  "ss_E_singleton_control:21": {
+   "family": "E_singleton_control",
+   "template_version": "v1",
+   "seed_ids": [
+    "aime_2025:18"
+   ],
+   "seed_answers": [
+    "106"
+   ],
+   "seed_sources": [
+    "yentinglin/aime_2025"
+   ]
+  }
+ }
+}

@@ -1,0 +1,467 @@
+{
+  "format_version": 1,
+  "name": "aime_validation_v1",
+  "description": "Canonical, answer-verified 90-row AIME 2024-2026 validation panel.",
+  "sources": [
+    {
+      "name": "aime_2024",
+      "path": "harness/datasets/aime_2024.json",
+      "rows": 30,
+      "sha256": "0d73d680162d0367e7da5afb3de1d4a3824df0fdaf5e1457802aba64df52443d"
+    },
+    {
+      "name": "aime_2025",
+      "path": "harness/datasets/aime_2025.json",
+      "rows": 30,
+      "sha256": "5304bc4f5aa3500290f1a79cb46eddecd0960e6191a0e980aa3193ab59ad8683"
+    },
+    {
+      "name": "aime_2026",
+      "path": "harness/datasets/aime_2026.json",
+      "rows": 30,
+      "sha256": "d49ea44a25a914a54e7f54edcb7f092954505dca1c0b5debd1d339516f03031c"
+    }
+  ],
+  "corrections": [
+    {
+      "source": "aime_2024",
+      "id": "70",
+      "field": "problem",
+      "edits": [
+        {"find": "Rectangles $ABCD$ and $EFGH$ are drawn such that $D,E,C,F$ are collinear. Also, $A,D,H,G$ all", "replacement": "Rectangle $ABCD$ has dimensions $AB=107$ and $BC=16$, and rectangle $EFGH$ has dimensions $EF=184$ and $FG=17$. Points $D$, $E$, $C$, and $F$ lie on line $DF$ in that order, and $A$ and $H$ lie on opposite sides of line $DF$. Points $A$, $D$, $H$, and $G$"},
+        {"find": "circle. If $BC=16$,$AB=107$,$FG=17$, and $EF=184$, what is the length of $CE$?", "replacement": "common circle. Find $CE$."}
+      ],
+      "reason": "Restore ordering and opposite-side constraints from the official statement; omit the illustrative figure."
+    },
+    {
+      "source": "aime_2024",
+      "id": "71",
+      "field": "problem",
+      "find": ", as in the examples shown below",
+      "replacement": "",
+      "reason": "Remove a dependency on absent illustrative examples."
+    },
+    {
+      "source": "aime_2024",
+      "id": "73",
+      "field": "problem",
+      "edits": [
+        {"find": "are sequentially tangent, and two of", "replacement": "can be placed tangent to $\\overline{BC}$ of $\\triangle ABC$ so that"},
+        {"find": "tangent to $AB$ and $BC$ of triangle $ABC$, respectively.", "replacement": "sequentially tangent to each other, with the first circle tangent to $\\overline{AB}$ and the last circle tangent to $\\overline{AC}$. Similarly,"},
+        {"find": "arranged", "replacement": "placed tangent to $\\overline{BC}$"},
+        {"find": "triangle $ABC$", "replacement": "$\\triangle ABC$"}
+      ],
+      "reason": "Restore the official side-tangency conditions and make the prompt independent of its illustrative figure."
+    },
+    {
+      "source": "aime_2024",
+      "id": "74",
+      "field": "problem",
+      "edits": [
+        {"find": "$A$, $B$, $C$, and $D$ be point", "replacement": "$ABCD$ be a rhombus whose vertices all lie"},
+        {"find": "$\\frac{x^2}{20}- \\frac{y^2}{24} = 1$ such that $ABCD$ is a rhombus whose", "replacement": "$\\frac{x^2}{20}-\\frac{y^2}{24}=1$ and are in that order. If its"},
+        {"find": "origin. Find the greatest real number that is", "replacement": "origin, find the largest number"},
+        {"find": "such rhombi.", "replacement": "rhombuses $ABCD$."}
+      ],
+      "reason": "Restore the official vertex-order wording and repair transcription grammar."
+    },
+    {
+      "source": "aime_2024",
+      "id": "81",
+      "field": "problem",
+      "truncate_at": " The diagram below shows three of those rectangles.",
+      "reason": "Remove the illustrative diagram and its Asymptote payload; the textual graph is fully specified."
+    },
+    {
+      "source": "aime_2024",
+      "id": "88",
+      "field": "problem",
+      "find": "When $T$ rests on the outside of $S$, it is externally tangent to $S$ along a circle with radius $r_i$, and when $T$ rests on the outside of $S$, it is externally tangent to $S$ along a circle with radius $r_o$.",
+      "replacement": "When $T$ rests on the inside of $S$, it is internally tangent to $S$ along a circle with radius $r_i$, and when $T$ rests on the outside of $S$, it is externally tangent to $S$ along a circle with radius $r_o$.",
+      "reason": "Restore the official inside/outside distinction."
+    },
+    {
+      "source": "aime_2024",
+      "id": "88",
+      "field": "problem",
+      "truncate_at": "\n[asy]",
+      "reason": "Remove the nonessential Asymptote illustration."
+    },
+    {
+      "source": "aime_2025",
+      "id": "1",
+      "field": "problem",
+      "find": "lie that order",
+      "replacement": "lie in that order",
+      "reason": "Repair a transcription omission."
+    },
+    {
+      "source": "aime_2025",
+      "id": "7",
+      "field": "problem",
+      "find": "Let $k$ be real numbers",
+      "replacement": "Let $k$ be a real number",
+      "reason": "Repair singular agreement in the official statement."
+    },
+    {
+      "source": "aime_2025",
+      "id": "9",
+      "field": "problem",
+      "find": "\n | 4 | 2 | 8 | 9 | 6 | 3 | 1 | 7 | 5 | \n | 3 | 7 | 9 | 5 | 2 | 1 | 6 | 8 | 4 | \n | 5 | 6 | 1 | 8 | 4 | 7 | 9 | 2 | 3 | \n ",
+      "replacement": "\n\n\\[\n\\begin{array}{|c|c|c||c|c|c||c|c|c|}\n\\hline\n4 & 2 & 8 & 9 & 6 & 3 & 1 & 7 & 5 \\\\\n\\hline\n3 & 7 & 9 & 5 & 2 & 1 & 6 & 8 & 4 \\\\\n\\hline\n5 & 6 & 1 & 8 & 4 & 7 & 9 & 2 & 3 \\\\\n\\hline\n\\end{array}\n\\]\n",
+      "reason": "Replace malformed pipe-table text with the MathArena LaTeX transcription of the official illustrative grid."
+    },
+    {
+      "source": "aime_2025",
+      "id": "17",
+      "field": "problem",
+      "find": " One example is shown below (red is solid, blue is dashed).",
+      "replacement": "",
+      "reason": "Remove wording dependent on a nonessential example."
+    },
+    {
+      "source": "aime_2025",
+      "id": "17",
+      "field": "problem",
+      "truncate_at": "\n\n\\begin{tikzpicture}",
+      "reason": "Remove the nonessential TikZ coloring example."
+    },
+    {
+      "source": "aime_2025",
+      "id": "19",
+      "field": "problem",
+      "find": ", as shown.",
+      "replacement": ".",
+      "reason": "Remove wording dependent on a nonessential figure."
+    },
+    {
+      "source": "aime_2025",
+      "id": "19",
+      "field": "problem",
+      "truncate_at": "\n\n\\begin{tikzpicture}",
+      "reason": "Remove nonessential TikZ; all points and requested arcs are defined textually."
+    },
+    {
+      "source": "aime_2025",
+      "id": "20",
+      "field": "problem",
+      "find": ", as shown.",
+      "replacement": ".",
+      "reason": "Remove wording dependent on an illustrative figure."
+    },
+    {
+      "source": "aime_2025",
+      "id": "20",
+      "field": "problem",
+      "truncate_at": "\n\n\n\\begin{tikzpicture}",
+      "reason": "Remove the nonessential TikZ figure; all incidence and proximity constraints remain textual."
+    },
+    {
+      "source": "aime_2026",
+      "id": "10",
+      "field": "problem",
+      "find": "${}\\overline{AC}$ is perpendicular $\\overline{BC},$",
+      "replacement": "$\\overline{A'C'}\\perp\\overline{BC},$",
+      "reason": "Restore the primed rotated side from the official statement."
+    },
+    {
+      "source": "aime_2026",
+      "id": "13",
+      "field": "problem",
+      "find": "For each positive integer $r$ less than $502,$",
+      "replacement": "For each nonnegative integer $r$ less than $502,$",
+      "reason": "The definition includes S_0, so r is nonnegative."
+    },
+    {
+      "source": "aime_2026",
+      "id": "13",
+      "field": "problem",
+      "find": "502n+r",
+      "replacement": "502m+r",
+      "reason": "Repair the summation-index typo."
+    },
+    {
+      "source": "aime_2026",
+      "id": "15",
+      "field": "problem",
+      "edits": [
+        {"find": "$a, b,$", "replacement": "$a$, $b$,"},
+        {"find": "both $a$ and $b$ greater than or equal to $2$ and less than or equal to $2n$.", "replacement": "$2\\leq a,b\\leq 2n$."},
+        {"find": "$a \\times", "replacement": "$a\\times"},
+        {"find": "$2n \\times", "replacement": "$2n\\times"},
+        {"find": "$2a + 2b - 4$", "replacement": "$2a+2b-4$"},
+        {"find": "$(a - 2) \\times (b - 2)$ (possibly empty)", "replacement": "$(a-2)\\times(b-2)$, possibly empty,"},
+        {"find": "For example, the following diagram shows a way to partition a $6 \\times 6$ grid of cells into $4$ cell loops.\n\n| P   P P   P | Y   Y |\n| P | R R | P | Y | Y |\n| P | R R | P | Y | Y |\n| P   P P   P | Y | Y |\n| G   G G   G | Y | Y |\n| G   G G   G | Y   Y |\n\n", "replacement": ""},
+        {"find": "$10 \\times", "replacement": "$10\\times"}
+      ],
+      "reason": "Remove a malformed illustrative partition while preserving the complete formal definition."
+    },
+    {
+      "source": "aime_2026",
+      "id": "16",
+      "field": "problem",
+      "find": "$10$th terms",
+      "replacement": "$11$th terms",
+      "reason": "Apply the corrected official AIME 2026 II Problem 1 statement."
+    },
+    {
+      "source": "aime_2026",
+      "id": "16",
+      "field": "answer",
+      "expected": "178",
+      "replacement": "196",
+      "reason": "Correct gold for the corrected 11th-term statement."
+    },
+    {
+      "source": "aime_2026",
+      "id": "17",
+      "field": "problem",
+      "find": "The figure below shows a grid of $10$ squares in a row. Each square has a diagonal connecting its lower left vertex to its upper right vertex.",
+      "replacement": "Consider a $1\\times 10$ strip of unit squares, each divided by the diagonal from its lower-left vertex to its upper-right vertex.",
+      "reason": "Replace the figure-dependent opening with an equivalent textual graph definition."
+    },
+    {
+      "source": "aime_2026",
+      "id": "17",
+      "field": "problem",
+      "find": " One such path from $A$ to $B$ is shown by the thick line segments in the figure.",
+      "replacement": "",
+      "reason": "Remove the nonessential example-path reference."
+    },
+    {
+      "source": "aime_2026",
+      "id": "17",
+      "field": "problem",
+      "truncate_at": "\n\n[asy]",
+      "reason": "Remove the Asymptote figure after replacing its essential graph definition with text."
+    },
+    {
+      "source": "aime_2026",
+      "id": "25",
+      "field": "problem",
+      "find": "Find the sum of all possible values of $BC.$",
+      "replacement": "Find the greatest possible value of $BC.$",
+      "reason": "Apply the corrected official AIME 2026 II Problem 10 objective."
+    },
+    {
+      "source": "aime_2026",
+      "id": "25",
+      "field": "answer",
+      "expected": "850",
+      "replacement": "340",
+      "reason": "Correct gold for the corrected greatest-value objective."
+    },
+    {"source": "aime_2025", "id": "0", "field": "answer", "expected": "70", "replacement": "070", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "2", "field": "answer", "expected": "16", "replacement": "016", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "7", "field": "answer", "expected": "77", "replacement": "077", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "8", "field": "answer", "expected": "62", "replacement": "062", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "9", "field": "answer", "expected": "81", "replacement": "081", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "13", "field": "answer", "expected": "60", "replacement": "060", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "16", "field": "answer", "expected": "49", "replacement": "049", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "17", "field": "answer", "expected": "82", "replacement": "082", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2025", "id": "26", "field": "answer", "expected": "19", "replacement": "019", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "2", "field": "answer", "expected": "62", "replacement": "062", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "3", "field": "answer", "expected": "79", "replacement": "079", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "4", "field": "answer", "expected": "70", "replacement": "070", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "5", "field": "answer", "expected": "65", "replacement": "065", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "9", "field": "answer", "expected": "29", "replacement": "029", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "13", "field": "answer", "expected": "39", "replacement": "039", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "15", "field": "answer", "expected": "83", "replacement": "083", "reason": "Canonical AIME three-digit answer."},
+    {"source": "aime_2026", "id": "21", "field": "answer", "expected": "50", "replacement": "050", "reason": "Canonical AIME three-digit answer."}
+  ],
+  "exclusions": {},
+  "quality_reviews": {},
+  "required_annotations": [
+    "topic",
+    "answer_schema"
+  ],
+  "answer_schema_definitions": {
+    "aime_integer_3digit": {
+      "json_type": "string",
+      "pattern": "^[0-9]{3}$",
+      "numeric_range": [0, 999],
+      "non_scalar": "reject"
+    }
+  },
+  "annotations": {
+    "aime_2024": {
+      "60": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "61": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "62": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "63": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "64": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "65": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "66": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "67": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "68": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "69": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "70": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "71": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "72": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "73": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "74": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "75": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "76": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "77": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "78": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "79": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "80": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "81": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "82": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "83": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "84": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "85": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "86": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "87": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "88": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "89": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"}
+    },
+    "aime_2025": {
+      "0": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "1": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "2": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "3": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "4": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "5": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "6": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "7": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "8": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "9": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "10": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "11": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "12": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "13": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "14": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "15": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "16": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "17": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "18": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "19": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "20": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "21": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "22": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "23": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "24": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "25": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "26": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "27": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "28": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "29": {"topic": "algebra", "answer_schema": "aime_integer_3digit"}
+    },
+    "aime_2026": {
+      "1": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "2": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "3": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "4": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "5": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "6": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "7": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "8": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "9": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "10": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "11": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "12": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "13": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "14": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "15": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "16": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "17": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "18": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "19": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "20": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "21": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "22": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "23": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "24": {"topic": "number_theory", "answer_schema": "aime_integer_3digit"},
+      "25": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "26": {"topic": "algebra", "answer_schema": "aime_integer_3digit"},
+      "27": {"topic": "geometry", "answer_schema": "aime_integer_3digit"},
+      "28": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "29": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"},
+      "30": {"topic": "combinatorics_probability", "answer_schema": "aime_integer_3digit"}
+    }
+  },
+  "require_answer_reviews": true,
+  "answer_reviews": {
+    "path": "data_curation/decisions/aime_validation_v1.answer_reviews.json",
+    "sha256": "23f1ba811e04a2d20d7b3ee871a5aba3f9cb0907d33ec350dbcbc1280a2a88cd"
+  },
+  "references": [
+    {
+      "path": "rl/data/acereason_940_train.parquet",
+      "kind": "parquet",
+      "sha256": "569fc34bda71939fd9ffb9a9c3de9659ec98e1c8d0175033ece0e820e7870e7a"
+    },
+    {
+      "path": "rl/data/acereason_940_dedup_noeval.parquet",
+      "kind": "parquet",
+      "sha256": "4a518cd2670797e20deaf936c54382b8012bea79c570c9beed397a25230c4184"
+    },
+    {
+      "path": "rl/data/acereason_rc7k_clean.parquet",
+      "kind": "parquet",
+      "sha256": "7df150b74511f021b9b26ae17c54ede09cf190a3d50201a53ffcaf3fc7996fd0"
+    },
+    {
+      "path": "rl/data/acereason_rc7k_dedup_noeval.parquet",
+      "kind": "parquet",
+      "sha256": "09d141ffce31306eb726406a927c3f014b9010c3cd45c5db53c586a59e2a4159"
+    },
+    {
+      "path": "rl/data/reasoning_cache_stage1_train_official.parquet",
+      "kind": "parquet",
+      "sha256": "65554af08989824859fabb74145efd91f451bf0ad80a08e03edfc13e34a767bd"
+    },
+    {
+      "path": "rl/data/reasoning_cache_stage1_train_clean.parquet",
+      "kind": "parquet",
+      "sha256": "c50fc2f193ea0035401bbcbff8c1e92740d799eb7bcb5bfab127fcf1cb8cce21"
+    },
+    {
+      "path": "rl/data/acereason_rc7k_train.parquet",
+      "kind": "parquet",
+      "sha256": "2a1638d14c75097aa919b3106110ea4dacf0c9882e3a75978217cff2bf22d447"
+    },
+    {
+      "path": "rl/data/acereason_rc7k_invj.parquet",
+      "kind": "parquet",
+      "sha256": "d3399561f0a67f3835ece1afc114abd738da7b0b2317f21ff96464281bd599de"
+    }
+  ],
+  "source_id_mapping": {
+    "aime_2024": {
+      "60": "I-1",
+      "61": "I-10",
+      "62": "I-11",
+      "63": "I-12",
+      "64": "I-13",
+      "65": "I-14",
+      "66": "I-15",
+      "67": "I-2",
+      "68": "I-3",
+      "69": "I-4",
+      "70": "I-5",
+      "71": "I-6",
+      "72": "I-7",
+      "73": "I-8",
+      "74": "I-9",
+      "75": "II-1",
+      "76": "II-10",
+      "77": "II-11",
+      "78": "II-12",
+      "79": "II-13",
+      "80": "II-14",
+      "81": "II-15",
+      "82": "II-2",
+      "83": "II-3",
+      "84": "II-4",
+      "85": "II-5",
+      "86": "II-6",
+      "87": "II-7",
+      "88": "II-8",
+      "89": "II-9"
+    },
+    "aime_2025": "IDs 0-14 map to I-1 through I-15; IDs 15-29 map to II-1 through II-15.",
+    "aime_2026": "IDs 1-15 map to I-1 through I-15; IDs 16-30 map to II-1 through II-15."
+  }
+}

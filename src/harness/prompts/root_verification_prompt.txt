@@ -1,0 +1,31 @@
+### SUBAGENT RESULTS
+{subagent_results}
+
+### INSTRUCTIONS
+Update the current best answer using the available conversation and subagent results. You may only compare, select, or briefly combine findings explicitly stated by subagents. Do not introduce new mathematical derivations.
+Always provide the best provisional answer, even if you are uncertain. Put it in \\boxed{{}}.
+Use at most two concise lines to justify the current answer. Then write one concise first-person sentence explaining why the selected follow-up tasks are useful.
+
+Generate 1–3 tasks, based on the steering instruction. Each task must be independently executable and fully self-contained. Include the relevant problem context, values, assumptions, candidate answer, and exact claim to solve or verify.
+
+### STEERING
+Ask 1–3 subagents to:
+- verify the current boxed answer using independent targeted checks, or
+- independently verify the assumptions and intermediate steps supporting the current boxed answer, or
+- resolve the disagreement between the candidate answers and identify the source of the discrepancy.
+
+### OUTPUT
+
+### ANSWER
+
+<at most two concise lines>
+
+\boxed{{<current best answer>}}
+
+<one concise first-person sentence>
+
+### TASKS
+
+Write one task per line. Begin each line with "TASK:".
+
+TASK: <self-contained task>

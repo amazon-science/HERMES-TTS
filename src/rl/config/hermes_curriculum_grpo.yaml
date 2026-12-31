@@ -1,0 +1,269 @@
+# Stage II of Hermes-Learn: Dr. GRPO over the Hermes steering curriculum.
+#
+#   entrypoint  rl/main_curriculum.py
+#   harness     meta_curriculum   (rl/curriculum/meta_curriculum.py)
+#   agent loop  curriculum.agent_loop.CurriculumDelegationAgentLoop, reached through the config
+#               pointer actor_rollout_ref.rollout.agent.agent_loop_config_path
+#
+# Every hyperparameter below is the one reported in the paper's training table. The curriculum in
+# `harness.curriculum.stages` is the schedule described in App. B.3.
+#
+# This is a primary Hydra config that spells out the whole recipe instead of inheriting it from
+# another recipe config. Hydra 1.3 raises "Overriding hydra.searchpath is only supported from the
+# primary config" when a non-primary config declares `hydra.searchpath`, and verl's `ppo_trainer`
+# base is only loadable through that searchpath.
+hydra:
+  searchpath:
+    # Launch CWD is src/ and vendored verl lives at ../third_party/verl, whose package dir is a
+    # second nested verl/ -- hence the doubled path.
+    - file://../third_party/verl/verl/trainer/config
+    - pkg://verl.trainer.config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+# =================================================================================================
+# harness -- TOP-LEVEL on purpose. `actor_rollout_ref.rollout.agent` is an AgentLoopConfig, a strict
+# dataclass that rejects unknown keys, so the harness block cannot live under it. Paths are relative
+# to the launch CWD (src/), which every node's `ray start` cds into, so Ray actors resolve them too.
+# =================================================================================================
+harness:
+  name: meta_curriculum
+
+  # ---- the compiled prompt set -----------------------------------------------------------------
+  # A static JSON compiled offline by rl/curriculum/build_artifact.py and loaded with a plain
+  # json.load: rollout never imports meta_harness, which has no __init__.py and uses bare top-level
+  # imports that do not resolve inside Ray actors on other nodes.
+  #
+  # main_curriculum.py re-derives compute_compiler_prompt_hash() from the tracked meta_harness on
+  # the DRIVER and refuses to start on a mismatch. The guard keys on prompt TEXT, because spec_id is
+  # blind to prompt-text drift -- an edit to the compiler that changes what the model reads while
+  # leaving the schedule alone is exactly the failure this catches.
+  curriculum_artifact_path: rl/curriculum/artifacts/curriculum_prompts_v4nd.json
+  # The shared system prompt (byte-identical across L1/L2/L3 -- the builder asserts that), emitted
+  # as a sibling .txt so the agent loop can read it directly.
+  system_prompt_path: rl/curriculum/artifacts/curriculum_system_prompt_v4nd.txt
+  allow_stale_artifact: false
+  # null -> build_artifact.default_meta_harness_dir(), i.e. the meta_harness of THIS checkout. Set
+  # it only to audit the artifact against a different compiler checkout.
+  meta_harness_dir: null
+
+  # ---- root prompt paths the BASE __init__ reads unconditionally --------------------------------
+  # DelegationAgentLoop.__init__ reads these by attribute, and Hydra configs are struct-mode, so an
+  # absent key raises once PER ROLLOUT. The curriculum subclass calls super().__init__() first (that
+  # is how it inherits the reward gate and sticky routing) and only then replaces _harness_kwargs,
+  # so the three root_* templates are read and discarded.
+  search_prompt_path: harness/prompts/root_search_prompt.txt
+  verification_prompt_path: harness/prompts/root_verification_prompt.txt
+  report_prompt_path: harness/prompts/root_report_prompt.txt
+  # The subagent prompts are used at every level. The TurnEngine `.format(task=...)`s the solve
+  # template, so it must contain no literal braces besides `{task}`. Both files are the paper's
+  # subagent solve/report prompts and equal the compiler's subagent templates byte for byte
+  # (tests/test_subagent_prompt_parity.py).
+  subagent_solve_prompt_path: harness/prompts/subagent_solve_prompt.txt
+  subagent_report_prompt_path: harness/prompts/subagent_report_prompt.txt
+
+  # ---- the 8K context regime (App. B.2) --------------------------------------------------------
+  max_search_tasks: 3          # up to three subagents per delegation step
+  max_verify_tasks: 3
+  use_think_tags: false
+  root_context_length: 8192
+  subagent_context_length: 8192
+  root_gen_cap: 1024           # 1K generated tokens per root step
+  # 7.5K for the subagent's inline solve. Do NOT shrink this to speed up training: it truncates real
+  # subagent reasoning (measured p90 4020, p99 7564 tokens) and changes the result. Throughput comes
+  # from more nodes, not from cutting the computation.
+  subagent_solve_budget: 7680
+  eos_reserve: 2
+  min_new_tokens: 16
+
+  # ---- prior-work sidecar (consumed only by the `*_digest` specs) -------------------------------
+  # null = no sidecar; every digest turn-0 renders "(none provided)". Delegation training runs in a
+  # single window and uses none; digestion training (README step 6) sets one. Sidecar keys must be
+  # namespaced "<dataset_tag>:<index>": a bare dataset index collides across datasets and silently
+  # serves one benchmark's prior work to another's problems.
+  curriculum_start_context_path: null
+  curriculum_dataset_tag: ""
+
+  # ===============================================================================================
+  # THE CURRICULUM (App. B.3). The axis is verl's 1-based `global_steps` and stages are INCLUSIVE.
+  # ===============================================================================================
+  # First third of training: the two L2 harnesses, each at 50%. Remainder: L1 at 75% and each L2 at
+  # 12.5%, which keeps a little L2 throughout to prevent forgetting.
+  #
+  # The split is chosen so total exposure to each level is equal:
+  #   L2 = 164x1.00 + 328x0.25 = 246 steps      L1 = 328x0.75 = 246 steps
+  # so the L1-vs-L2 ablation isolates the ORDER of control, not the amount of it.
+  #
+  # The schedule-ablation arms are Hydra overrides on this list -- one stage each, so the mixture is
+  # stationary, against this file's two-stage ramp:
+  #   L1 only  harness.curriculum.stages=[{until_step:492,weights:{rl_l1_3step_sv:1.0}}]
+  #   L2 only  harness.curriculum.stages=[{until_step:492,weights:{rl_l2_3step_sv:0.5,rl_l2_3step_ss:0.5}}]
+  #   Mix      harness.curriculum.stages=[{until_step:492,weights:{rl_l1_3step_sv:0.5,rl_l2_3step_sv:0.25,rl_l2_3step_ss:0.25}}]
+  # Mix is the order control for this curriculum: same 246/246 exposure, interleaved rather than staged.
+  curriculum:
+    seed: 1234
+    stages:
+      - until_step: 164
+        weights: {rl_l2_3step_sv: 0.5, rl_l2_3step_ss: 0.5}
+      - until_step: 492
+        weights: {rl_l1_3step_sv: 0.75, rl_l2_3step_sv: 0.125, rl_l2_3step_ss: 0.125}
+    # The fixed measuring stick for in-training validation. L1 is the harness the paper reports.
+    eval_weights: {rl_l1_3step_sv: 1.0}
+
+  # ---- reward shaping and steering: all OFF ------------------------------------------------------
+  # The paper's reward is outcome-only: 1 iff the root agent's final step boxes the correct answer.
+  # These knobs exist because the harness supports shaped variants; every one is disabled here.
+  shaping_beta: 0.0
+  shaping_gamma: 0.0
+  shaping_quality_gate: true
+  shaping_dup_gate: false
+  # Digestion training (rl/digestion/): -beta on a failed rollout that copied the wrong answer its served
+  # digest leads to. 0.0 here, so the objective is delegation training's. Declared because the config is
+  # struct-mode: a command-line `harness.digest_false_reliance_beta=0.5` is refused unless the key
+  # exists. A nonzero value requires `algorithm.filter_groups.metric=reward_binary`; the driver's
+  # preflight enforces that pairing.
+  digest_false_reliance_beta: 0.0
+  steering_mode: ""
+  steering_fraction: 0.5
+  steering_exclude_identical: true
+  stratified_alpha: 0.0        # requires algorithm.norm_adv_by_std_in_grpo=false (asserted at startup)
+  rollout_n: 8                 # mirrors actor_rollout_ref.rollout.n for the steering dealer
+
+data:
+  # AceReason-5K (5,239 problems) mixed with the 500 synthetic problems of App. B.3.
+  #
+  # Neither file ships; the names are the ones our runs used. `benchmarks/synthetic/build_rl_mix.py`
+  # writes `<out_dir>/<tag>_treat.parquet` (the rephrased mix) and `<tag>_ctrl.parquet` (the
+  # volume-matched control); point train_files at the one you built. The validation file is exported
+  # by `data_curation/export_verl_dataset.py` (README step 3), which needs a curation manifest, so only
+  # the `curated/` panels qualify. Check both files exist before queueing a multi-node job:
+  # `_preflight` does not check them, and verl raises inside a Ray actor after the allocation is up.
+  #
+  # The RL ablations swap train_files: the plain 5K for "Original", the rephrased mix for "+ Rephrased".
+  train_files: rl/data/acereason5k_synthetic500.parquet
+  val_files: rl/data/aime_validation_v1.parquet
+  prompt_key: prompt
+  train_batch_size: 32            # problems per optimizer step
+  # gen_batch_size > train_batch_size lets dynamic sampling refill the batch without a second
+  # generation round trip; with gpu_memory_utilization 0.75 this pair is a measured 2.19x throughput.
+  gen_batch_size: 48
+  max_prompt_length: 1024         # system + first user turn peaks around 625 tokens
+  max_response_length: 4096
+  shuffle: true
+  seed: 42
+
+reward_model:
+  enable: false            # no model-based RM; the reward comes from the AgentLoop's rm_scores
+  reward_manager: naive    # the naive manager passes pre-set rm_scores through
+  use_reward_loop: false   # reward is computed inside the AgentLoop (reward_score) -> rm_scores
+
+algorithm:
+  adv_estimator: grpo
+  # Dr. GRPO: do NOT divide the advantage by the group's reward std, which is the bias the Dr. GRPO
+  # correction removes.
+  norm_adv_by_std_in_grpo: false
+  use_kl_in_reward: false          # KL is a loss term, not a reward penalty (kl_ctrl stays inert)
+  filter_groups:
+    _target_: verl.trainer.config.FilterGroupsConfig
+    enable: true                   # DAPO dynamic sampling: drop all-correct / all-wrong groups
+    metric: seq_reward
+    max_num_gen_batches: 10        # <=10 generation batches per optimizer step
+  kl_ctrl:
+    type: fixed
+    kl_coef: 0.001
+    target_kl: 0.05
+    horizon: 500
+
+actor_rollout_ref:
+  model:
+    # Stage I output: the SFT arm trained on both teachers' full trajectory set
+    # (sft/configs/mh4_arm4_mixed_all.yaml), at epoch 4 = step 684, converted for verl by
+    # rl/prepare_checkpoint.py -- TRL checkpoints crash verl at tokenizer load without it.
+    # Seeds s0/s1/s2 are the three Stage I replicates the paper reports.
+    path: rl/prepared/mh4_arm4_all_s0_ckpt684
+    use_remove_padding: true
+    enable_gradient_checkpointing: true
+  actor:
+    strategy: fsdp2
+    optim:
+      lr: 1e-6
+      lr_scheduler_type: constant
+      lr_warmup_steps: 0
+      weight_decay: 0.01
+    # ppo_mini_batch_size < train_batch_size is load-bearing: it yields two minibatches per step,
+    # which is what makes the clip term active at all.
+    ppo_mini_batch_size: 16
+    ppo_micro_batch_size_per_gpu: 1
+    ppo_epochs: 1
+    use_kl_loss: true
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl               # the k3 low-variance KL estimator
+    entropy_coeff: 0.0
+    grad_clip: 1.0
+    # DAPO clip-higher (asymmetric) plus dual-clip.
+    clip_ratio: 0.2
+    clip_ratio_low: 0.20
+    clip_ratio_high: 0.28
+    clip_ratio_c: 10.0
+    loss_agg_mode: seq-mean-token-sum-norm
+    # Inert for the loss on this actor path (`use_legacy_worker_impl: auto` selects dp_actor): its
+    # policy and KL losses call agg_loss without it, so the divisor is loss_mask.shape[-1], the padded
+    # max_response_length (also 4096). Only the actor/entropy metric reads it.
+    loss_scale_factor: 4096
+    fsdp_config:
+      param_offload: true
+      optimizer_offload: true
+  rollout:
+    name: vllm
+    mode: async                           # verl 0.7 multi-turn requires the async server path
+    tensor_model_parallel_size: 1
+    gpu_memory_utilization: 0.75
+    n: 8                                   # GRPO group size G
+    prompt_length: ${data.max_prompt_length}
+    response_length: ${data.max_response_length}
+    max_model_len: 8192
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+    free_cache_engine: true
+    log_prob_micro_batch_size_per_gpu: 2
+    agent:
+      num_workers: 8
+      default_agent_loop: delegation_curriculum
+      agent_loop_config_path: ${oc.env:HARNESS_ROOT}/rl/curriculum/registry.yaml
+    val_kwargs:                            # only used if test_freq is turned on
+      n: 4
+      do_sample: true
+      temperature: 0.7
+      top_p: 0.8
+      top_k: 20
+  ref:
+    strategy: fsdp2
+    log_prob_micro_batch_size_per_gpu: 2   # ref_log_prob recompute for the in-loss KL term
+    fsdp_config:
+      param_offload: true
+    model:
+      path: ${actor_rollout_ref.model.path}
+
+trainer:
+  project_name: hermes-learn
+  experiment_name: hermes_curriculum_grpo
+  n_gpus_per_node: 8
+  nnodes: 4
+  # 492 optimizer steps is the reported budget, ~2.75 epochs of the 5,739-problem mix at batch 32.
+  # total_epochs is a dataloader ceiling, not the stopping rule. Each step draws at least one
+  # generation batch of 48 and dynamic sampling draws more, so keep it well above what the steps
+  # consume: if the dataloader runs out first, the run stops early while the config's step-budget
+  # check still passes, so it reads as completed.
+  total_epochs: 8
+  total_training_steps: 492
+  save_freq: 41                            # 41 divides 164 and 492, so every milestone saves
+  test_freq: -1                            # in-training validation off; offline eval is the metric
+  ref_update_freq: -1                      # the reference policy is never re-anchored
+  val_before_train: false
+  resume_mode: auto
+  logger: [console, wandb]
+  balance_batch: true
+  critic_warmup: 0

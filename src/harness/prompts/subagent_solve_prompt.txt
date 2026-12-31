@@ -1,0 +1,5 @@
+### TASK
+{task}
+
+### INSTRUCTIONS
+Solve the task carefully, reasoning step by step. Use the information provided in the task. If essential information is missing, state what is missing instead of guessing. Check the result before reporting it.

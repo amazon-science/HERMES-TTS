@@ -1,0 +1,247 @@
+{
+  "claim": "AceReason in-domain diagnostic matched to aggregate AIME/HMMT properties; not an AIME or HMMT validation set.",
+  "counts": {
+    "by_answer_format": {
+      "integer": 43,
+      "radical": 8,
+      "rational": 6,
+      "symbolic": 3
+    },
+    "by_answer_schema": {
+      "inequality_order": 2,
+      "scalar_exact": 58
+    },
+    "by_topic": {
+      "algebra": 11,
+      "combinatorics_probability": 20,
+      "geometry": 19,
+      "number_theory": 10
+    },
+    "eligible_reviewed_pool_after_rc_exclusion": 81,
+    "output_rows": 60,
+    "rc_alias_exclusions_from_reviewed_pool": {
+      "exact": 27,
+      "loose": 0,
+      "nfkc_case_whitespace": 0
+    }
+  },
+  "format_version": 1,
+  "gates": {
+    "answer_format_total_variation": 0.00686275,
+    "base_32k_solve_rate_ks": 0.11666667,
+    "base_8k_solve_rate_ks": 0.13333333,
+    "duplicate_and_alias_rows": 0,
+    "max_answer_format_total_variation": 0.03,
+    "max_base_32k_solve_rate_ks": 0.2,
+    "max_base_8k_solve_rate_ks": 0.2,
+    "max_topic_total_variation": 0.03,
+    "rc_release_candidate_overlap_rows": 0,
+    "topic_total_variation": 0.00560224,
+    "unverified_or_quality_rejected_rows": 0
+  },
+  "inputs": {
+    "aime_target": {
+      "path": "staged_training/inference/datasets/curated/aime_validation_v1.json",
+      "sha256": "f2d1a137ea842a7a7a764426a77a5c9d9afd0c1ec508f92d2aa1fed40373c010"
+    },
+    "base_32k": {
+      "path": "staged_training/data_curation/acereason_base32k_perproblem.json",
+      "sha256": "be402c4e048958d580195721971cd99f8c6c9ef3c5f5a719975a4bc40d229e5f"
+    },
+    "base_8k": {
+      "path": "staged_training/data_curation/acereason_base8k_perproblem.json",
+      "sha256": "f6b9f1a3889aca1d4dbd0210006bfd83b8bd92e5634c16bc038b07c75666ac18"
+    },
+    "hmmt_target": {
+      "path": "staged_training/inference/datasets/curated/hmmt_validation_v1.json",
+      "sha256": "efcbc2b96b2978c6b55fe4f7142917dab2da681f304ba5e315878f2524922494"
+    },
+    "matched_difficulty_runs": [
+      {
+        "label": "aime_2025_32768_seed0",
+        "path": "staged_training/inference/outputs/single_shot/aime_2025_ctx32768_seed0.jsonl",
+        "records": 960,
+        "sha256": "2ba1ebecda4cca62515070c850111719990740d41f1a951d0acc2978f2a86f61"
+      },
+      {
+        "label": "aime_2025_32768_seed1",
+        "path": "staged_training/inference/outputs/single_shot/aime_2025_ctx32768_seed1.jsonl",
+        "records": 960,
+        "sha256": "fe582b677de0d3e62d045ddc33c4dc24f1c9aa0d71ed8c985a8025446decbcf2"
+      },
+      {
+        "label": "aime_2025_32768_seed2",
+        "path": "staged_training/inference/outputs/single_shot/aime_2025_ctx32768_seed2.jsonl",
+        "records": 960,
+        "sha256": "d45da1c6e59f542e0397df0b3ce501cefa52c6b433f6bbfecb81174fea6469c6"
+      },
+      {
+        "label": "aime_2025_8192_seed0",
+        "path": "staged_training/inference/outputs/single_shot/aime_2025_ctx8192_seed0.jsonl",
+        "records": 960,
+        "sha256": "f8110ff70083f85bb68f1739e62137bbf0c9e0b107118b80dc7f6b5e7b6895d6"
+      },
+      {
+        "label": "aime_2025_8192_seed1",
+        "path": "staged_training/inference/outputs/single_shot/aime_2025_ctx8192_seed1.jsonl",
+        "records": 960,
+        "sha256": "5cf48ce2d98c60bd33ca701ac157628a3fc8beeda0f59dcec04815b7297da0ee"
+      },
+      {
+        "label": "aime_2025_8192_seed2",
+        "path": "staged_training/inference/outputs/single_shot/aime_2025_ctx8192_seed2.jsonl",
+        "records": 960,
+        "sha256": "bf6543309ef63f439dfc7a0ec81a443ce7f81c5d6b1b46aa4a5988cbcae53cf0"
+      },
+      {
+        "label": "hmmt_nov_2025_32768_seed0",
+        "path": "staged_training/inference/outputs/single_shot/hmmt_nov_2025_ctx32768_seed0.jsonl",
+        "records": 960,
+        "sha256": "101845ef41756376f43370b1595d54191088b040987432c19b253712a366bbcf"
+      },
+      {
+        "label": "hmmt_nov_2025_32768_seed1",
+        "path": "staged_training/inference/outputs/single_shot/hmmt_nov_2025_ctx32768_seed1.jsonl",
+        "records": 960,
+        "sha256": "039e32e1abeec8beabe1aeef52f327da8bdee235e416644caf098eefc6c440a2"
+      },
+      {
+        "label": "hmmt_nov_2025_32768_seed2",
+        "path": "staged_training/inference/outputs/single_shot/hmmt_nov_2025_ctx32768_seed2.jsonl",
+        "records": 960,
+        "sha256": "494d3463c1d5c17835f1514142a9ee45ab8b8142e7d17af10b03f5bb2222009e"
+      },
+      {
+        "label": "hmmt_nov_2025_8192_seed0",
+        "path": "staged_training/inference/outputs/single_shot/hmmt_nov_2025_ctx8192_seed0.jsonl",
+        "records": 960,
+        "sha256": "c2a0e25e14eac865734a36822fc8e2609cf1f6733d5518c0fc5a08efcc67d2e1"
+      },
+      {
+        "label": "hmmt_nov_2025_8192_seed1",
+        "path": "staged_training/inference/outputs/single_shot/hmmt_nov_2025_ctx8192_seed1.jsonl",
+        "records": 960,
+        "sha256": "75896eb26ba5a6224915e8d1455b0b0ceb0e89efe4451e801065e47261c3b110"
+      },
+      {
+        "label": "hmmt_nov_2025_8192_seed2",
+        "path": "staged_training/inference/outputs/single_shot/hmmt_nov_2025_ctx8192_seed2.jsonl",
+        "records": 960,
+        "sha256": "6126a56bae6fd1e4641b2b406a5660dd76dc44f0cb49d597cae199ca280d65bd"
+      }
+    ],
+    "rc_release_candidate_universe": {
+      "path": "staged_training/rl/data/reasoning_cache_stage1_train_clean.parquet",
+      "rows": 5496,
+      "sha256": "c50fc2f193ea0035401bbcbff8c1e92740d799eb7bcb5bfab127fcf1cb8cce21"
+    },
+    "source": {
+      "dataset": "nvidia/AceReason-Math",
+      "revision": "a5cc41c5ecfc1d4a6571f98ade92d7fec100b2a8",
+      "rows": 49585,
+      "sha256": "770f0cb20f601856876aaf7375dfa3b10d11418f8a4095b9ed2c896ef92e41b7"
+    }
+  },
+  "metrics": {
+    "answer_format_target_counts_238": {
+      "integer": 172,
+      "radical": 31,
+      "rational": 24,
+      "symbolic": 11
+    },
+    "difficulty": {
+      "matched_32k": {
+        "mean": 0.44947917,
+        "median": 0.375,
+        "q25": 0.02083333,
+        "q75": 0.86979167,
+        "rows": 60
+      },
+      "matched_8k": {
+        "mean": 0.38125,
+        "median": 0.16145833,
+        "q25": 0.0,
+        "q75": 0.796875,
+        "rows": 60
+      },
+      "selected_32k": {
+        "mean": 0.51015625,
+        "median": 0.578125,
+        "q25": 0.04296875,
+        "q75": 0.90625,
+        "rows": 60
+      },
+      "selected_8k": {
+        "mean": 0.44583333,
+        "median": 0.484375,
+        "q25": 0.0,
+        "q75": 0.83203125,
+        "rows": 60
+      }
+    },
+    "prompt_length": {
+      "character_count_ks": 0.05056022,
+      "selected_characters": {
+        "mean": 310.81666667,
+        "median": 283.5,
+        "q25": 209.5,
+        "q75": 409.5,
+        "rows": 60
+      },
+      "selected_words": {
+        "mean": 59.48333333,
+        "median": 55.5,
+        "q25": 37.75,
+        "q75": 79.75,
+        "rows": 60
+      },
+      "target_characters": {
+        "mean": 316.74789916,
+        "median": 285.5,
+        "q25": 217.25,
+        "q75": 396.75,
+        "rows": 238
+      },
+      "target_words": {
+        "mean": 60.38235294,
+        "median": 57.0,
+        "q25": 42.0,
+        "q75": 75.75,
+        "rows": 238
+      },
+      "word_count_ks": 0.08165266
+    },
+    "topic_target_counts_238": {
+      "algebra": 43,
+      "combinatorics_probability": 79,
+      "geometry": 75,
+      "number_theory": 41
+    }
+  },
+  "name": "acereason60_indomain_v2",
+  "output": {
+    "path": "staged_training/inference/datasets/curated/acereason60_indomain_v2.json",
+    "rows": 60,
+    "sha256": "29bf62605ee3aefdce14da8e39ce47152770359418c944a3b1c44b14ab880c52"
+  },
+  "representativeness_limitations": [
+    "Answer-format TV uses four coarse classes; its symbolic class combines inequalities, angles, pairs, sets, and other formulas.",
+    "Five supplemental candidates were added after the first reviewed pool made the format gate infeasible. Their reviews and identities are pinned, but the exploratory search that found them is not an executable exhaustive candidate ledger."
+  ],
+  "reviews": {
+    "path": "staged_training/data_curation/reviews/acereason60_indomain_v2.reviews.json",
+    "rows": 60,
+    "sha256": "cdab77ba0503120c2802748d0bfa225062c693f8e4180f82520627644da12cd0"
+  },
+  "settings": {
+    "answer_schemas": {
+      "inequality_order": 2,
+      "scalar_exact": 58
+    },
+    "candidate_identity": "source_id plus content_sha256",
+    "difficulty_protocol": "AceReason Base-8K/Base-32K versus matched 60-problem AIME-2025/HMMT-Nov-2025 empirical CDFs",
+    "duplicate_policy": "reject exact, NFKC/case/whitespace, and reviewed alphanumeric-loose collisions",
+    "output_text_normalization": "strip surrounding whitespace only",
+    "selection": "exact topic/format margins, deterministic quantile seed, then deterministic within-cell swap local search"
+  }
+}

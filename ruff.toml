@@ -1,0 +1,88 @@
+# Lint and format config for our code. third_party/verl is vendored upstream and keeps
+# its own pyproject.toml; we never lint it.
+#
+#   uvx ruff@0.16.8 check .
+#   uvx ruff@0.16.8 format .
+#
+# A ruff.toml rather than a pyproject.toml because this repo is not a package.
+
+required-version = ">=0.16.0,<0.17.0"
+target-version = "py312"   # one analysis script uses a PEP 701 nested f-string
+line-length = 120          # matches vendored verl; our p99 line is 103 chars
+extend-exclude = ["third_party"]
+
+# Modules import their siblings flatly (`from collator import ...`) because each
+# module's own directory is on sys.path. Without these, isort files them as third-party.
+src = [
+    ".",
+    "src/harness",
+    "src/sft",
+    "src/rl",
+    "src/rl/harness",
+    "src/rl/curriculum",
+    "src/rl/judge",
+    "src/meta_harness",
+    "src/benchmarks",
+    "src/benchmarks/analysis",
+    "src/benchmarks/synthetic",
+    "src/data_curation",
+    "src/tests",
+]
+
+[lint]
+select = [
+    "F",     # pyflakes: unused imports and variables, undefined names -- the dead-code rules
+    "E4",    # multiple imports on one line
+    "E501",  # line too long
+    "E7",    # one-liner colons and semicolons; the formatter fixes all of these
+    "E9",    # syntax and IO errors
+    "W",     # trailing whitespace, missing final newline
+    "I",     # import sorting
+    "B",     # bugbear -- B023 loop-closure capture found 17 real latent bugs here
+]
+ignore = [
+    # sys.path shims and os.environ.pop() MUST precede imports in the RL entrypoints,
+    # e.g. rl/main_grpo.py pops ROCR_VISIBLE_DEVICES before importing ray.
+    "E402",
+    # l, I and O are natural names in maths and plotting code. 216 hits, no autofix.
+    "E741",
+    # lambda assignment. Matches vendored verl's own ignore list.
+    "E731",
+    # 349 sites, and the fix adds strict=True to every zip(), converting today's silent
+    # length-mismatch truncation into a runtime ValueError. A behaviour change hiding
+    # inside an innocuous-looking rule.
+    "B905",
+    # unused loop control variable. Matches vendored verl.
+    "B007",
+]
+
+# Deliberately NOT enabled:
+#   RUF100 -- its fix deletes the `# noqa` directive AND the explanatory comment on the
+#     same line, and its hit count depends on which rules are selected. Several noqas here
+#     guard function-local imports that register Ray actors; losing them would silently
+#     change what RL trains on. Never enable it in the same pass as --fix.
+#   SIM115 -- 475 genuine leaked file handles, but no autofix exists. Manual work, later.
+#   T201/S101/ANN/D/EM/TRY/PLR -- 25k+ hits of noise for a research codebase. Prints are
+#     how these scripts report, and asserts are runtime guards.
+
+[lint.per-file-ignores]
+# Some test imports exist to assert a module's export surface; removing them would
+# narrow the contract the test pins.
+"**/tests/**" = ["F401"]
+# These three carry prompt text VERBATIM, and prompt text is behaviour here. Rewrapping a
+# long line inside one of these literals is a change to what a model reads, so the line
+# length is not negotiable:
+#   official_judge.py  the IMO-AnswerBench and FrontierScience judge prompts, reproduced
+#                      from their papers as printed, typos included.
+#   strategies.py      the per-strategy steering instructions compiled into every harness
+#                      prompt and hashed into the RL curriculum artifact.
+#   rephrase.py        the synthetic-benchmark rephrasing prompts.
+"src/benchmarks/official_judge.py" = ["E501"]
+"src/meta_harness/strategies.py" = ["E501"]
+"src/benchmarks/synthetic/rephrase.py" = ["E501"]
+
+[format]
+# ruff format rewrites fenced Python inside Markdown, and on this repo it re-hangs a
+# continuation comment onto the wrong field in a design doc, inverting its meaning.
+# Keep the formatter on Python only.
+exclude = ["*.md"]

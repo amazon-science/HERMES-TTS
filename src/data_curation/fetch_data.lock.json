@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "description": "Pinned Hugging Face sources for data_curation/fetch_data.py, and the sha256 of the outputs that no policy or manifest pins. Paths are relative to src/.",
+  "sources": [
+    {"repo": "HuggingFaceH4/aime_2024", "revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a", "file": "data/train-00000-of-00001.parquet", "sha256": "26139847601a5037c237d5928b195e7260ca8074cf4f264b794af42847f79ccf", "output": "harness/datasets/aime_2024.json"},
+    {"repo": "yentinglin/aime_2025", "revision": "6f71d77b0b89b9dabe07ab466c51df33f514df7f", "file": "data/train-00000-of-00001-243207c6c994e1bd.parquet", "sha256": "b74b507c1a4de7c9fafd2c83dfe2ef7b80579bcf0e0a754a1765db0f21c205fc", "output": "harness/datasets/aime_2025.json"},
+    {"repo": "MathArena/aime_2026", "revision": "d2de22f3c656b4f56cf8981212186377d1e23bc3", "file": "data/train-00000-of-00001.parquet", "sha256": "d91db799651b4cc1f0734f52792a695c9cc60dac342524b3d8e5b2ff31c3e957", "output": "harness/datasets/aime_2026.json"},
+    {"repo": "MathArena/hmmt_feb_2023", "revision": "43d9106e3ae5733bb57be0322b3e855e6b2cd4ea", "file": "data/train-00000-of-00001.parquet", "sha256": "1be09206159c4ec53cd5ad2590d0f0e4a82ef8b98bf606b96444f20e85b08dc2", "output": "harness/datasets/hmmt_feb_2023.json"},
+    {"repo": "MathArena/hmmt_feb_2024", "revision": "b3cf7fb48814f76142d0847003a5aac0876f3bf4", "file": "data/train-00000-of-00001.parquet", "sha256": "9ca4e8401d4424d98fa0de98436a68d9ff18f12c355625ed4d0b7455bd326734", "output": "harness/datasets/hmmt_feb_2024.json"},
+    {"repo": "MathArena/hmmt_feb_2025", "revision": "6fdc4277120810ff75aa22d2d5489b91f7a262a1", "file": "data/train-00000-of-00001.parquet", "sha256": "ccca64d248b89dc0765e40b893fe4ebeab242226a4336027d95d256886a3d5f2", "output": "harness/datasets/hmmt_feb_2025.json"},
+    {"repo": "MathArena/hmmt_feb_2026", "revision": "02fba4f74d8e68e73e66a02d540fd979c05c274c", "file": "data/train-00000-of-00001.parquet", "sha256": "e5fcff6b1c2262841c0c37bf6d7b42529f284528d5f0d5c45c52e8bf0654a916", "output": "harness/datasets/hmmt_feb_2026.json"},
+    {"repo": "MathArena/hmmt_nov_2025", "revision": "118dbfb45c4c9467c672268ed55166642897aa46", "file": "data/train-00000-of-00001.parquet", "sha256": "87ef3faaae0367b51bfa966d948106a507f39058a197e311f74fa5a65c8fe552", "output": "harness/datasets/hmmt_nov_2025.json"},
+    {"repo": "nvidia/AceReason-Math", "revision": "a5cc41c5ecfc1d4a6571f98ade92d7fec100b2a8", "file": "math.jsonl", "sha256": "770f0cb20f601856876aaf7375dfa3b10d11418f8a4095b9ed2c896ef92e41b7"}
+  ],
+  "outputs": {
+    "harness/datasets/acereason_eval_60.json": "f2f5d2d4bdf4f92968349c5794b6909c9408eed1f80c396ac58e7aef04652cf7",
+    "harness/datasets/subsample/acereason_1k.json": "86ba07a719b6dfe0f35562465e2dd0c36709f6571a891fd9ff3acd17324abfec"
+  }
+}

@@ -1,0 +1,225 @@
+# GRPO on inline reasoning, with no harness: the single-context baseline for Hermes-Learn.
+#
+# One rollout is one assistant turn answering the problem directly inside a single 8K context. It
+# tests whether GRPO on AceReason stage-1 can move an 8K-context model when the model has to do
+# everything inline. The 56K baseline is this config with overrides (tutorials/03_training.ipynb).
+#
+# It answers "does inline GRPO improve?" within this run: inline avg@16 at step 0 versus steps 41..328
+# of the same policy. It does not by itself show that a harness is needed, for two reasons to state
+# wherever it is quoted:
+#   * The init differs. This run starts from the base model; Stage II starts from a Stage I
+#     checkpoint. Inline, the two inits score alike (base 0.3679 vs a Stage I checkpoint 0.3606,
+#     pooled AIME+HMMT), so the base init does not handicap inline's starting point; but Stage II adds
+#     GRPO on top of Stage I, so compare gains over each run's own init, not absolute numbers.
+#   * The context budget differs. A harness rollout spends 4.65 subagents / ~18.4K generated tokens
+#     across ~5.65 8K contexts; this spends one. A flat result shows "1x8K inline < 5.65x8K
+#     delegated", not that harness structure is what matters. Context alone buys a lot: base inline
+#     scores 0.4219 at ctx 8192 and 0.4833 at ctx 32768 on AIME-2025.
+#
+# The objective matches rl/config/hermes_curriculum_grpo.yaml knob for knob: adv_estimator grpo ·
+# norm_adv_by_std_in_grpo false (Dr. GRPO) · loss_agg_mode seq-mean-token-sum-norm · use_kl_loss true
+# + kl_loss_coef 0.001 + low_var_kl (fixed, no controller) · use_kl_in_reward false · clip_ratio_low
+# 0.20 / clip_ratio_high 0.28 / clip_ratio_c 10.0 (DAPO clip-higher + dual clip) · filter_groups on
+# seq_reward (DAPO dynamic sampling) · ppo_epochs 1 with mini_batch 16 < batch 32 so the clip is active
+# · lr 1e-6 constant · gen_batch_size 48 + gpu_memory_utilization 0.75 · save_freq 41.
+#
+# Differences from that recipe:
+#
+#   1. Init: rl/prepared/base_qwen3_4b, not a Stage I checkpoint. See above.
+#
+#   2. Agent loop `single_turn_agent` (verl's built-in) instead of `delegation_curriculum`. No harness
+#      code is loaded at all. Its response_mask is all-ones over the generated tokens, which for a
+#      single-turn rollout is the same "train on the model's own tokens only" rule the delegation
+#      loop implements with an assistant-only mask.
+#
+#   3. Window split 512 + 7680 = 8192, not 1024 + 4096.
+#      The response budget must fill the window: base Qwen3-4B-Instruct-2507 answering AIME inline at
+#      ctx 8192 has a median response of 6,976 tokens and 71% of samples exceed 4096, so a 4096 cap
+#      would truncate the boxed answer out of most rollouts and manufacture the plateau under test.
+#      The prompt reservation is 512 because verl's split is static: vLLM is handed
+#      `response_length + prompt_length - len(prompt_ids)` = 8192 - len(prompt) tokens
+#      (vllm_async_server.py:486), which SingleTurnAgentLoop then slices to response_length
+#      (single_turn_agent_loop.py:62). Reserving 1024 for prompts whose median is 106 tokens discards
+#      ~918 generated tokens; returning 512 of them is worth ~+0.016 mean reward (lifting the cap from
+#      7168 to ~8090 moves base AIME reward 0.2917 -> 0.3208). Cost: 113 of 5,239 rows have prompts
+#      over 512 tokens and are dropped (5,126 kept, 97.84%).
+#      It does not change the effective learning rate. seq-mean-token-sum-norm divides by
+#      `loss_mask.shape[-1]` = max_response_length (loss_scale_factor is inert, see below), a constant
+#      loss rescale that AdamW is invariant to. The only thing that could break that invariance,
+#      grad_clip, never binds: a 328-step delegation run had actor/grad_norm median 0.0757, max 0.2582,
+#      against grad_clip 1.0.
+#      Residual, to be reported: the offline eval (harness/single_shot.py) caps generation at
+#      `context_length - prompt_len` ~= 8086, so training still grades ~512 tokens more harshly than
+#      eval does. Measured on base AIME rollouts, 10.7% of samples complete at eval but are cut at a
+#      7168 train cap and 2.29% are correct-and-cut; 7680 shrinks that gap. Eval being the more
+#      generous side cannot manufacture a false negative.
+#
+#   4. Data: the inline-wrapped parquets (rl/build_inline_dataset.py) of the eval-disjoint stage-1
+#      release (0 exact/normalised/loose overlap against all 8 eval sets), without the 500 synthetic
+#      problems. Each prompt carries single_shot.py's instruction suffix, so training and offline eval
+#      send byte-identical prompts.
+#
+#   5. 328 steps, not 492.
+#
+# Seeds. Set all three per arm from one data seed, so the arms are independent replicates:
+#   data.seed                        -> dataloader RandomSampler (main_ppo.create_rl_sampler)
+#   actor.data_loader_seed           -> minibatch order (inert on the legacy worker path; set anyway)
+#   rollout.engine_kwargs.vllm.seed  -> the vLLM sampling seed
+# The last one is reachable even though RolloutConfig has no `seed` field: vllm_async_server.py:311
+# hardcodes `"seed": self.config.get("seed", 0)`, but line 315 spreads `**engine_kwargs` after it and
+# engine_kwargs is a RolloutConfig field. Verified end to end: our runs' vLLM arg lists show
+# `--seed 42` and `--seed 43`.
+# actor/ref fsdp_config.seed stay 42: their only consumer is the new-engine path gated on
+# full_determinism, so they are inert here, and weight init is irrelevant when loading a checkpoint.
+# Not fixable from config: AsyncLLMServerManager.__init__ (built by each AgentLoopWorker) calls
+# random.shuffle(server_handles) on Python's unseeded global RNG, so prompt->replica assignment
+# differs on every launch regardless.
+hydra:
+  searchpath:
+    # verl's base configs. Launch CWD is src/, and vendored verl lives at ../third_party/verl, whose
+    # package dir is a second nested verl/ -- hence the doubled path.
+    - file://../third_party/verl/verl/trainer/config
+    - pkg://verl.trainer.config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  # Inline prompts: one user turn = "<problem>\n\nPlease reason step by step, and put your final
+  # answer within \boxed{}." -- byte-identical to harness/single_shot.py's render by construction,
+  # because the instruction suffix is parsed out of single_shot.py itself. Built by
+  # rl/build_inline_dataset.py at cap 512.
+  train_files: rl/data/inline_stage1_train_release_p512.parquet   # 5,126 rows (5,239 - 113 overlong)
+  val_files: rl/data/inline_aime_2025_p512.parquet                # unused at test_freq -1; must still load
+  prompt_key: prompt
+  train_batch_size: 32
+  gen_batch_size: 48              # throughput lever (with gpu_memory_utilization 0.75, a measured 2.2x)
+  max_prompt_length: 512          # covers p95=255; 113 rows dropped at build time. See header note 3.
+  max_response_length: 7680       # 512 + 7680 = 8192 = full model window. See header note 3.
+  shuffle: true
+  seed: 42                        # dataloader RandomSampler; set per arm (see Seeds above)
+  # Belt-and-braces: the builder already dropped every row over 512 tokens using verl's own keep
+  # rule, so this filter drops 0 more. Left ON so a hand-edited data path cannot reintroduce the
+  # mid-run torch.cat crash (SingleTurnAgentLoop never truncates prompt_ids; tokenizer.pad only pads).
+  filter_overlong_prompts: true
+
+reward_model:
+  enable: false              # no model-based RM
+  reward_manager: inline_boxed   # rl/inline_reward_manager.py: batch-grades the last \boxed{} vs gold
+  # LOAD-BEARING, not cosmetic: use_reward_loop defaults to TRUE in verl 0.7, and that path resolves
+  # manager names against a different registry which has no `inline_boxed`.
+  use_reward_loop: false
+
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: false          # in-loss KL only: no KL in reward, no adaptive controller
+  norm_adv_by_std_in_grpo: false   # Dr. GRPO
+  filter_groups:
+    _target_: verl.trainer.config.FilterGroupsConfig
+    enable: true                   # DAPO dynamic sampling: drop degenerate (all-equal-reward) groups
+    # seq_reward is the raw correctness; seq_final_reward would be post-KL. They are equal with
+    # use_kl_in_reward=false; the key is pinned to match the delegation recipe (verl's default is null).
+    metric: seq_reward
+    # Expect more generation batches per step than the delegation recipe needs (mean 1.09 on a
+    # 328-step delegation run). Base inline at 8K is bimodal on difficulty: on a 60-problem
+    # AIME-difficulty proxy, ~54% of groups come out all-equal at n=8, so expect ~2 batches per update
+    # and ~6 epochs of data exposure for the same 328 updates. It cannot deadlock: the trainer only
+    # raises if 10 batches (480 prompts) yield fewer than 32 surviving groups (survival < 6.7%).
+    max_num_gen_batches: 10
+
+actor_rollout_ref:
+  model:
+    path: rl/prepared/base_qwen3_4b       # Qwen3-4B-Instruct-2507, max_position_embeddings 8192, rope_theta 5e6
+    use_remove_padding: true
+    enable_gradient_checkpointing: true
+  actor:
+    strategy: fsdp2
+    optim:
+      lr: 1e-6                            # constant (lr_scheduler_type defaults to "constant")
+      lr_warmup_steps: 0
+      weight_decay: 0.01
+    ppo_mini_batch_size: 16               # 16 < train_batch_size 32 => 2 minibatches => the clip is active
+    ppo_micro_batch_size_per_gpu: 1
+    ppo_epochs: 1
+    use_kl_loss: true                     # fixed in-loss KL
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl
+    entropy_coeff: 0.0
+    clip_ratio: 0.2
+    clip_ratio_low: 0.20
+    clip_ratio_high: 0.28                 # DAPO clip-higher
+    clip_ratio_c: 10.0                    # dual clip
+    grad_clip: 1.0                        # never binds; see header note 3
+    loss_agg_mode: seq-mean-token-sum-norm  # Dr. GRPO aggregation
+    # Set per arm alongside data.seed. Read only by the new worker implementation (ray_trainer.py
+    # reads it under use_legacy_worker_impl == "disable", and ours resolves to "auto"), so it is inert
+    # here; set anyway so no seed is left at a default we did not choose.
+    data_loader_seed: 42
+    # Inert on this actor path: dp_actor's policy and KL losses call agg_loss() without it, so
+    # agg_loss falls back to loss_mask.shape[-1] = max_response_length. Kept to match the delegation
+    # recipe; do not read it as "the denominator is 4096".
+    loss_scale_factor: 4096
+    fsdp_config:
+      # offload actor params+optimizer to CPU when idle -> frees GPU for vLLM's KV cache during
+      # rollout (hybrid-engine colocation on 40GB A100). Slower but fits memory.
+      param_offload: true
+      optimizer_offload: true
+  rollout:
+    name: vllm
+    mode: async                           # the agent-loop path (single_turn_agent) requires it
+    tensor_model_parallel_size: 1
+    gpu_memory_utilization: 0.75          # throughput lever
+    n: 8                                  # GRPO group size
+    prompt_length: ${data.max_prompt_length}
+    response_length: ${data.max_response_length}
+    # INERT: vllm_async_server.py:198 force-overwrites max_model_len from
+    # hf_config.max_position_embeddings. It happens to agree (8192). Kept as documentation of intent.
+    max_model_len: 8192
+    temperature: 1.0                      # training samples at 1.0; offline eval uses 0.7
+    top_p: 1.0
+    top_k: -1
+    free_cache_engine: true
+    # micro-batch for the rollout's old_log_prob recompute (base config leaves this null -> crash in
+    # DataProto.split). On the delegation recipe max_memory_reserved was a constant 35.78 GB (the vLLM
+    # reservation, not sequence-dependent) with >=4.2 GB spare; the log-prob logits grow ~3 GB at 8192,
+    # so this is the first thing to drop to 1 if the smoke run OOMs.
+    log_prob_micro_batch_size_per_gpu: 2
+    agent:
+      num_workers: 8
+      # verl's BUILT-IN single-turn loop (registered by importing verl.experimental.agent_loop, which
+      # AgentLoopWorker's own module does). No agent_loop_config_path: nothing custom to register, and
+      # NO harness code is loaded in any worker.
+      default_agent_loop: single_turn_agent
+    val_kwargs:                           # only used if test_freq > 0
+      n: 4
+      do_sample: true
+      temperature: 0.7
+      top_p: 0.8
+      top_k: 20
+  ref:
+    strategy: fsdp2
+    log_prob_micro_batch_size_per_gpu: 2  # ref_log_prob recompute for the in-loss KL term
+    fsdp_config:
+      param_offload: true
+
+trainer:
+  project_name: staged-rl-grpo
+  experiment_name: inline_grpo_base_s42   # set per seed
+  n_gpus_per_node: 8
+  nnodes: 4
+  # 328 updates at 5126/48 = 106 generation batches per epoch is 3.09 epochs with one batch per update.
+  # total_epochs is only a dataloader-capacity ceiling: ray_trainer.py takes total_training_steps from
+  # the config, and lr_scheduler_type defaults to "constant" with lr_warmup_steps 0, so raising it
+  # changes neither the step count nor the LR schedule. 32 satisfies rl/inline_preflight.py's
+  # worst-case gate (328 x 10 = 3280 generation batches <= 32 x 106 = 3392). An exhausted dataloader
+  # makes verl publish a global_step label for an update that never ran, so the gate runs before launch.
+  total_epochs: 32
+  total_training_steps: 328
+  save_freq: 41                            # checkpoints at 41,82,...,328
+  test_freq: -1                            # no in-training val; eval offline
+  ref_update_freq: -1                      # frozen KL reference
+  val_before_train: false
+  logger: [console, wandb]
+  balance_batch: true
+  critic_warmup: 0

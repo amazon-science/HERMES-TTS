@@ -1,0 +1,178 @@
+{
+  "builder": "staged_training/data_curation/build_reasoning_cache_release.py",
+  "correctness_scope": "Rows retained after the documented review policy; this is not a claim of exhaustive correctness.",
+  "difficulty_stratification": {
+    "bin_total_variation": 0.00017178850925746864,
+    "decile_definition": "stable empirical rank by (mean_reward, release_position)",
+    "field": "reward_model.mean_reward",
+    "full_decile_counts": [
+      524,
+      524,
+      524,
+      524,
+      524,
+      524,
+      524,
+      524,
+      524,
+      523
+    ],
+    "full_mean": 0.3698165203283069,
+    "ks_statistic": 0.007432334414964714,
+    "largest_remainder_allocations": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "mean_shift_subset_minus_full": 0.00016785467169305734,
+    "seed": "reasoning-cache-release-v1",
+    "selection": "largest-remainder allocation; SHA-256 rank within decile",
+    "subset_decile_counts": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "subset_mean": 0.369984375
+  },
+  "format_version": 1,
+  "inputs": {
+    "decisions": {
+      "path": "src/data_curation/decisions/reasoning_cache_stage1.decisions.json",
+      "sha256": "2581c82f82385cf2743c68f87bd70bb76be4ffa0390b365085f384abc0ba5f21"
+    },
+    "source": {
+      "path": "src/rl/data/reasoning_cache_stage1_train_official.parquet",
+      "sha256": "65554af08989824859fabb74145efd91f451bf0ad80a08e03edfc13e34a767bd"
+    },
+    "validation_json": [
+      {
+        "path": "staged_training/inference/datasets/curated/aime_validation_v1.json",
+        "rows": 90,
+        "sha256": "f2d1a137ea842a7a7a764426a77a5c9d9afd0c1ec508f92d2aa1fed40373c010"
+      },
+      {
+        "path": "staged_training/inference/datasets/curated/hmmt_validation_v1.json",
+        "rows": 148,
+        "sha256": "efcbc2b96b2978c6b55fe4f7142917dab2da681f304ba5e315878f2524922494"
+      },
+      {
+        "path": "staged_training/inference/datasets/curated/acereason60_indomain_v2.json",
+        "rows": 60,
+        "sha256": "29bf62605ee3aefdce14da8e39ce47152770359418c944a3b1c44b14ab880c52"
+      }
+    ]
+  },
+  "outputs": {
+    "maximal": {
+      "clean_row_indices_sha256": "359afb97914bcdf00f9292ef297ce89cec9f0f1f6f0bdbcbe01ee6fc519a3848",
+      "columns": [
+        "prompt",
+        "data_source",
+        "ability",
+        "reward_model"
+      ],
+      "content_sha256": "9db059d41025b43d5b42f89d018d39264156cbca27e467143587c90cd699ecba",
+      "path": "staged_training/rl/data/reasoning_cache_stage1_train_release.parquet",
+      "rows": 5239,
+      "schema": "prompt: list<element: struct<content: string, role: string>>\n  child 0, element: struct<content: string, role: string>\n      child 0, content: string\n      child 1, role: string\ndata_source: string\nability: string\nreward_model: struct<ground_truth: string, mean_reward: double>\n  child 0, ground_truth: string\n  child 1, mean_reward: double\n-- schema metadata --\nhuggingface: '{\"info\": {\"features\": {\"prompt\": [{\"content\": {\"dtype\": \"st' + 308",
+      "sha256": "da4083df821e58180d63cc9409e5277994c2d2efca12662dd5e209e48d2bd0c5",
+      "written_by": "pyarrow 23.0.1"
+    },
+    "subset": {
+      "clean_row_indices_sha256": "ac6066ef38d4f7c4f62d5720ff1baf58cf5b4a640df4678f0a42237f8e9177c6",
+      "columns": [
+        "prompt",
+        "data_source",
+        "ability",
+        "reward_model"
+      ],
+      "content_sha256": "7070db1204ba81f89834c7015370140e0a953c21b8febeb9da7e4b8bf9fd8158",
+      "path": "staged_training/rl/data/reasoning_cache_stage1_train_release_1k.parquet",
+      "rows": 1000,
+      "schema": "prompt: list<element: struct<content: string, role: string>>\n  child 0, element: struct<content: string, role: string>\n      child 0, content: string\n      child 1, role: string\ndata_source: string\nability: string\nreward_model: struct<ground_truth: string, mean_reward: double>\n  child 0, ground_truth: string\n  child 1, mean_reward: double\n-- schema metadata --\nhuggingface: '{\"info\": {\"features\": {\"prompt\": [{\"content\": {\"dtype\": \"st' + 308",
+      "sha256": "b84da2ef0768e342727d2912aec731467ce51d9587634094f8355b2ec0a9253d",
+      "written_by": "pyarrow 23.0.1"
+    }
+  },
+  "policy": {
+    "adverse_review_override": "exclude any restoration rejected by the pinned deterministic sample audit",
+    "ambiguous_loose_collision": "fail",
+    "exclude": "all other systematic conflicts and validation prompt aliases",
+    "restore": [
+      "first-pass verified_gold confirmed by a second verified_gold review",
+      "first-pass verified_gold restored by a third verified_gold tiebreak",
+      "crosscheck-only promotion with tiebreak verified_gold"
+    ],
+    "validation_alias_keys": [
+      "exact",
+      "NFKC/case/whitespace",
+      "loose alphanumeric"
+    ]
+  },
+  "release_label": "no-known-audited-errors",
+  "reviews": {
+    "adverse_review_exclusions": 1,
+    "crosscheck_only_promotions": 64,
+    "excluded_conflicts": 257,
+    "excluded_initial_classifications": {
+      "confirmed_wrong_gold": 78,
+      "unresolved_after_review": 36,
+      "unusable_or_ambiguous": 99,
+      "verified_gold": 44
+    },
+    "initial_verified": 319,
+    "initial_verified_excluded_after_crosscheck": 44,
+    "initial_verified_restored": 275,
+    "initial_verified_restored_by_agreement": 271,
+    "initial_verified_restored_by_tiebreak": 4,
+    "ledger_conflicts": 590,
+    "restoration_sample_adverse": 8,
+    "restoration_sample_reviewed": 60,
+    "restored_conflicts": 333,
+    "tiebreak_verified_restored": 58,
+    "verified_crosscheck_classification_counts": {
+      "confirmed_wrong_gold": 9,
+      "unusable_or_ambiguous": 38,
+      "verified_gold": 272
+    },
+    "verified_tiebreak_classification_counts": {
+      "confirmed_wrong_gold": 10,
+      "unusable_or_ambiguous": 33,
+      "verified_gold": 4
+    }
+  },
+  "summary": {
+    "clean_rows": 5496,
+    "maximal_rows": 5239,
+    "pre_validation_rows": 5239,
+    "subset_rows": 1000,
+    "validation_excluded_rows": 0
+  },
+  "validation": {
+    "excluded_alias_closure_rows": 0,
+    "excluded_clean_row_indices": [],
+    "exclusive_match_counts": {
+      "exact": 0,
+      "loose": 0,
+      "nfkc_case_whitespace": 0
+    },
+    "prompts": 298,
+    "unique_exact_prompts": 298,
+    "unique_loose_prompts": 298,
+    "unique_nfkc_case_whitespace_prompts": 298
+  }
+}

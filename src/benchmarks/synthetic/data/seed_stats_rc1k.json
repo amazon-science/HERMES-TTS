@@ -1,0 +1,5232 @@
+{
+ "rc1k-0375-bf41f9e185bebe15": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "1151"
+ },
+ "rc1k-0376-e4c6e6debc97fefe": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   193
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "103"
+ },
+ "rc1k-0089-1f9267bbdc49b822": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   65
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "63"
+ },
+ "rc1k-0090-aff8441170ba210d": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   10,
+   11,
+   18,
+   24,
+   6
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "23"
+ },
+ "rc1k-0328-333dc9d86252a84a": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "300"
+ },
+ "rc1k-0329-e7d677774be3334d": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   1309
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "1374.55"
+ },
+ "rc1k-0138-1f85c3d2f39de477": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   24
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "6"
+ },
+ "rc1k-0139-17d3db62420bd0a0": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   90,
+   30
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "60"
+ },
+ "rc1k-0199-a6cbe107ae5a9f6e": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   216,
+   0,
+   96
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "48"
+ },
+ "rc1k-0200-8194ff50896ca1cb": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   2
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "23"
+ },
+ "rc1k-0289-e145699e9fca85bf": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   2,
+   3,
+   11
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1,
+   1
+  ],
+  "gold": "10"
+ },
+ "rc1k-0290-5f5f599efb14e036": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   2985984000000,
+   345600000,
+   8640000
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "86400000"
+ },
+ "rc1k-0045-5baf6b752af87971": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   9
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "15\\%"
+ },
+ "rc1k-0046-e60b976f337d72ee": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   9
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "15"
+ },
+ "rc1k-0243-57aba40c9bb38125": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   28,
+   27
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "98"
+ },
+ "rc1k-0244-681040229e0889e4": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   2
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0394-e4c5902ae066c40d": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "AD = BC"
+ },
+ "rc1k-0395-949e0d7c2931cc4a": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   204
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "396"
+ },
+ "rc1k-0318-280f3fbb15aa5dc9": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2"
+ },
+ "rc1k-0319-240792e1efca70d1": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   10,
+   5,
+   19
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1
+  ],
+  "gold": "9.5"
+ },
+ "rc1k-0279-877710179aa43440": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   10
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "10000"
+ },
+ "rc1k-0281-120b1260f674f64d": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   6
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "7"
+ },
+ "rc1k-0163-3005e4165add2034": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2 \\sqrt{2}"
+ },
+ "rc1k-0164-8bae5b124c3e2f08": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   19
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "18"
+ },
+ "rc1k-0191-a9e47ba983839864": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   27
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "54"
+ },
+ "rc1k-0192-80dac4abef337076": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   4,
+   1
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0234-7512d954f1f55cbe": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2000"
+ },
+ "rc1k-0235-7aef50fb134e477c": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   56
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "113"
+ },
+ "rc1k-0367-ea6509c85161ccd1": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   84
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "77"
+ },
+ "rc1k-0368-bd37d65e5f1d2a8a": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   36
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "648"
+ },
+ "rc1k-0116-019a8c936b752ddf": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   40
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "30"
+ },
+ "rc1k-0117-b4ea16edc4011e8f": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   17,
+   31
+  ],
+  "modal_wrong_counts": [
+   7,
+   1
+  ],
+  "gold": "148"
+ },
+ "rc1k-0124-608473145689f5a2": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   23,
+   24
+  ],
+  "modal_wrong_counts": [
+   7,
+   1
+  ],
+  "gold": "21"
+ },
+ "rc1k-0127-278a5bd05382f5f5": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   120,
+   1
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "60^\\circ"
+ },
+ "rc1k-0078-d0b68f58d7d8aacf": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   126
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "108"
+ },
+ "rc1k-0079-0551bd573d730b16": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   5,
+   120
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "96"
+ },
+ "rc1k-0226-ea4cdb2a28db58ca": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "3n+1"
+ },
+ "rc1k-0227-af0bf6d5846ba944": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   5,
+   0
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "6"
+ },
+ "rc1k-0007-89ac69619838009b": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "6"
+ },
+ "rc1k-0008-ffef92b23fc2a1a0": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   1956,
+   4,
+   3912,
+   8,
+   2608
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "1304"
+ },
+ "rc1k-0429-87acb86edfa5b5e8": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "3.958"
+ },
+ "rc1k-0430-1157fb5536be399d": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   17982
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "35964"
+ },
+ "rc1k-0035-9dc646b0efd13d38": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   10
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "12"
+ },
+ "rc1k-0036-c8be2067deead147": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   5
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0171-c46cc88ad2621efd": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   48,
+   56,
+   55,
+   62
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "49"
+ },
+ "rc1k-0172-7b7598ed7ec5db70": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   30,
+   33,
+   36
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "29"
+ },
+ "rc1k-0182-eaf99b9bfdd50909": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   75,
+   35
+  ],
+  "modal_wrong_counts": [
+   4,
+   2
+  ],
+  "gold": "55"
+ },
+ "rc1k-0183-a16e47b6f4eab72b": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   3
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "2"
+ },
+ "rc1k-0441-7274579a966ca6ff": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   25312
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "22500"
+ },
+ "rc1k-0442-0d807aee96bfc8c6": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   24,
+   4,
+   32
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "36"
+ },
+ "rc1k-0271-6c8477d1b599055f": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   1024,
+   6,
+   1008,
+   162
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "1458"
+ },
+ "rc1k-0272-f4c2030dd137cfd1": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   274,
+   7,
+   22
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "20"
+ },
+ "rc1k-0091-139f8989fbe2ba01": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   48,
+   96,
+   36,
+   60
+  ],
+  "modal_wrong_counts": [
+   5,
+   1,
+   1,
+   1
+  ],
+  "gold": "42"
+ },
+ "rc1k-0092-9b7a1890b92ab6f2": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   7,
+   1,
+   4
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0373-6ae500fa14d23a34": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "207"
+ },
+ "rc1k-0374-365814fa4778754e": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   24
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "9"
+ },
+ "rc1k-0135-91b41a827f52f487": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "60"
+ },
+ "rc1k-0137-2769b72ee42ef0fc": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   18,
+   20,
+   6,
+   4
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "15"
+ },
+ "rc1k-0330-3e8ee0ef69c05368": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   90,
+   150,
+   309,
+   75
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "120"
+ },
+ "rc1k-0331-1eec4f58f4ef422d": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   94,
+   91
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "95"
+ },
+ "rc1k-0286-18be1e9379ca6715": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   5255,
+   5256
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "5112"
+ },
+ "rc1k-0287-5f701f7844b81e17": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "202"
+ },
+ "rc1k-0201-30d0f81aac1f9080": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "\\sqrt{2}"
+ },
+ "rc1k-0202-08e168371fe95fd5": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "45.6"
+ },
+ "rc1k-0245-d859b1196ec28acf": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   0
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0246-35f3b3e35e398b23": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   60,
+   1
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "40"
+ },
+ "rc1k-0396-365f1f1c6900caba": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   12,
+   8,
+   10
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "18"
+ },
+ "rc1k-0397-f42e514be6441e5d": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-2015"
+ },
+ "rc1k-0043-3e3f09e525f4e8b1": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   201
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "129"
+ },
+ "rc1k-0044-8156626e87bc7157": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2005"
+ },
+ "rc1k-0193-dac1e196dd1aaf3c": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   2625,
+   0,
+   777
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "1533"
+ },
+ "rc1k-0194-5e5f17247c6cc7ed": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   9
+  ],
+  "modal_wrong_counts": [
+   6
+  ],
+  "gold": "0"
+ },
+ "rc1k-0161-13695a6b5f79fbcd": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   0,
+   1
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0162-3a65ec969141dc89": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   391,
+   24,
+   1036,
+   1,
+   1912
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "1921"
+ },
+ "rc1k-0320-4b974b4f3904d0f3": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-12"
+ },
+ "rc1k-0321-afd6bcbaa92a05bc": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   21,
+   135,
+   126,
+   24
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "2021"
+ },
+ "rc1k-0277-19583bfa7d96614d": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   35,
+   106,
+   62,
+   157,
+   20,
+   241
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "22"
+ },
+ "rc1k-0278-52cf1973e77a397b": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "4"
+ },
+ "rc1k-0118-9b108c8f542b6b55": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   30,
+   150
+  ],
+  "modal_wrong_counts": [
+   2,
+   2
+  ],
+  "gold": "15"
+ },
+ "rc1k-0119-aba551692e8147fa": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   30,
+   66
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "22"
+ },
+ "rc1k-0236-2969a164335197be": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   24,
+   9
+  ],
+  "modal_wrong_counts": [
+   5,
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0237-8ccaa933566ef926": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   60
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "62"
+ },
+ "rc1k-0365-b828b5d4a9faa4ef": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "X+Y=Z"
+ },
+ "rc1k-0366-a17668e80c54b6b9": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   45,
+   39,
+   55
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "49"
+ },
+ "rc1k-0005-1de2b3e15b38f0c1": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   42,
+   46,
+   79
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "47"
+ },
+ "rc1k-0006-5d8d3249f6328fcc": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   8,
+   24,
+   18,
+   10
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "20"
+ },
+ "rc1k-0228-89206c0e6558ce32": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   16,
+   11,
+   2020
+  ],
+  "modal_wrong_counts": [
+   4,
+   2,
+   1
+  ],
+  "gold": "64"
+ },
+ "rc1k-0229-ddfee52fe5fe6258": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   3,
+   123
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "41"
+ },
+ "rc1k-0431-7819789b1f829f60": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   133,
+   106
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "134"
+ },
+ "rc1k-0432-0817edb55f74a669": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "3"
+ },
+ "rc1k-0128-3e45de6d30cf8749": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "3"
+ },
+ "rc1k-0130-829ad34fbe028aa0": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   49,
+   7,
+   105,
+   121,
+   93
+  ],
+  "modal_wrong_counts": [
+   4,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "6.125"
+ },
+ "rc1k-0075-1f0cc06c2f2da011": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   6
+  ],
+  "modal_wrong_counts": [
+   7
+  ],
+  "gold": "12"
+ },
+ "rc1k-0077-70173cf8948f55d3": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   10,
+   6,
+   1,
+   120
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "60"
+ },
+ "rc1k-0269-17da9387918d5c37": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   1985,
+   1981,
+   1983
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "87341"
+ },
+ "rc1k-0270-a4f0089375bd8cf7": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   3,
+   7,
+   6
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0438-ce763060ef873bd3": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   96,
+   112,
+   105
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "200"
+ },
+ "rc1k-0440-6840f50394e57d4a": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   72,
+   8,
+   49,
+   2
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "24.5"
+ },
+ "rc1k-0037-118a4491633f2ffe": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   7,
+   13
+  ],
+  "modal_wrong_counts": [
+   3,
+   2
+  ],
+  "gold": "31"
+ },
+ "rc1k-0038-310851d4601675ba": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "13"
+ },
+ "rc1k-0184-a9eecae2610b62b3": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   0
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "23\\%"
+ },
+ "rc1k-0185-0dd250b00b547d31": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   24,
+   22
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "21"
+ },
+ "rc1k-0169-f0ada43d5cc3f3fe": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   50
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "55"
+ },
+ "rc1k-0170-2350466fdf453201": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   18,
+   0
+  ],
+  "modal_wrong_counts": [
+   3,
+   2
+  ],
+  "gold": "27"
+ },
+ "rc1k-0332-e003ae11e1989500": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "red"
+ },
+ "rc1k-0333-64f2e04f42dfcc37": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   31,
+   22
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "30"
+ },
+ "rc1k-0133-49bf9a7717f387f5": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   1334,
+   1333
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "1335"
+ },
+ "rc1k-0134-3c250cb80a30deb1": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   6
+  ],
+  "gold": "3"
+ },
+ "rc1k-0379-59e8697f4824d058": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   183672,
+   369018,
+   905418
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "903618"
+ },
+ "rc1k-0380-f96777b1eaf9d63e": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   17,
+   18
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "16"
+ },
+ "rc1k-0085-2f2058696fafda20": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   2017
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "1836"
+ },
+ "rc1k-0086-b34a0fe85c329869": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "5"
+ },
+ "rc1k-0049-8f4ccb1515d82c0c": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   9,
+   8,
+   1,
+   12,
+   4
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "5"
+ },
+ "rc1k-0050-2bad3fbe057233cf": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   23,
+   28,
+   31,
+   8,
+   16,
+   25
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "20"
+ },
+ "rc1k-0399-81977fc417f6a16d": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   476,
+   966
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "486"
+ },
+ "rc1k-0400-520e2494cf6992cb": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   0,
+   9900,
+   100
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "20000"
+ },
+ "rc1k-0239-c7d642b88114f6d5": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   11,
+   8,
+   14,
+   10
+  ],
+  "modal_wrong_counts": [
+   4,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0240-a3b977a92dcc664b": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   91,
+   100
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "89"
+ },
+ "rc1k-0195-9f78dc13d3e22cdd": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   15
+  ],
+  "modal_wrong_counts": [
+   3,
+   3
+  ],
+  "gold": "18"
+ },
+ "rc1k-0196-640a1a889d90eb7d": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   3
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "\\sqrt{5}"
+ },
+ "rc1k-0284-a3c5995d7933df84": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   8,
+   6
+  ],
+  "modal_wrong_counts": [
+   5,
+   2
+  ],
+  "gold": "4"
+ },
+ "rc1k-0285-058da6f1142e932e": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   120,
+   54,
+   0
+  ],
+  "modal_wrong_counts": [
+   4,
+   3,
+   1
+  ],
+  "gold": "60^\\circ"
+ },
+ "rc1k-0363-464779f4831fb436": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   60
+  ],
+  "modal_wrong_counts": [
+   6
+  ],
+  "gold": "\\$90"
+ },
+ "rc1k-0364-668ee922a16511cd": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   65,
+   130
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "52"
+ },
+ "rc1k-0434-101a69d0fb3c17f1": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   4,
+   8
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "16"
+ },
+ "rc1k-0435-c8c22bccb306f1a0": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "60"
+ },
+ "rc1k-0083-c0feabd7d349a46f": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   20
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "24"
+ },
+ "rc1k-0084-1f8b35e2c00eff0d": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   8,
+   14
+  ],
+  "modal_wrong_counts": [
+   3,
+   2
+  ],
+  "gold": "36"
+ },
+ "rc1k-0120-6729fd1ba0c2cd11": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2"
+ },
+ "rc1k-0121-83cda137b2fd6171": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   36,
+   42,
+   6
+  ],
+  "modal_wrong_counts": [
+   5,
+   1,
+   1
+  ],
+  "gold": "8.4"
+ },
+ "rc1k-0312-ec75866917b93f26": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   1512
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "504"
+ },
+ "rc1k-0313-98fdc731c31c368d": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   11,
+   15,
+   7,
+   13
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1
+  ],
+  "gold": "9"
+ },
+ "rc1k-0167-ccfb4dc7db0372b6": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   183
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "184"
+ },
+ "rc1k-0168-9d9c8d10086c99b9": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "7"
+ },
+ "rc1k-0039-c6cd64b246f06e7e": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   7,
+   13,
+   12
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "9"
+ },
+ "rc1k-0040-33c6df414e7ebb46": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "0.89001"
+ },
+ "rc1k-0186-37f6fd2133496305": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "Wednesday"
+ },
+ "rc1k-0187-458c235a5a52bc78": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   4029
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2016"
+ },
+ "rc1k-0031-1c521f0deea94e10": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   12
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "6"
+ },
+ "rc1k-0032-a44ed5e0911fce00": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   145
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "50"
+ },
+ "rc1k-0275-d71b71f4eb9c9f79": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   0,
+   4015,
+   1004,
+   1005,
+   1
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "2007"
+ },
+ "rc1k-0276-8c27ce2161b69987": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   537
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "536"
+ },
+ "rc1k-0445-1e45706d52f92749": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   113
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "121"
+ },
+ "rc1k-0446-19db2a9443aaaa51": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   20,
+   30
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "10"
+ },
+ "rc1k-0322-c798857b22bb88e7": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   30,
+   40
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "10"
+ },
+ "rc1k-0323-9f27b593529a5b59": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   2521
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "5039"
+ },
+ "rc1k-0073-0b25b6543ae89be2": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   3
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "4"
+ },
+ "rc1k-0074-cf491485e8d276e6": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "92"
+ },
+ "rc1k-0371-d4d255fc668d2406": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   314721
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "2244"
+ },
+ "rc1k-0372-67a359fcf2bc77bd": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   399
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "400"
+ },
+ "rc1k-0424-22228e994b746d2c": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "Varya"
+ },
+ "rc1k-0425-2405ef9f638acdcc": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   5
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0230-b44571c642a35c76": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   18,
+   6,
+   33
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "7.2"
+ },
+ "rc1k-0231-bc7d687de8cebbb7": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   28,
+   16,
+   18,
+   15,
+   14,
+   12
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "22"
+ },
+ "rc1k-0003-ae4e10c57547d51f": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   277
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "256"
+ },
+ "rc1k-0004-9e24478590b1e77b": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   6
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0131-79ebf2b417e8ed53": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   4,
+   6
+  ],
+  "modal_wrong_counts": [
+   4,
+   1,
+   1
+  ],
+  "gold": "8"
+ },
+ "rc1k-0132-52ec4c1d2c5e194e": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   177
+  ],
+  "modal_wrong_counts": [
+   7
+  ],
+  "gold": "176"
+ },
+ "rc1k-0334-559458db09d6d36e": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   1010,
+   1077,
+   1615,
+   1617
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   2,
+   1
+  ],
+  "gold": "1616"
+ },
+ "rc1k-0336-337173718fb58699": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-1016064"
+ },
+ "rc1k-0087-2dacc2ca2df3d69d": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "10"
+ },
+ "rc1k-0088-a5af431c1fdef615": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   11
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "1024"
+ },
+ "rc1k-0377-318dbf876a799bf7": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "1:2:4"
+ },
+ "rc1k-0378-e9c368da09225fba": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   6626,
+   6634
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "6632"
+ },
+ "rc1k-0401-2012a962950b8a5d": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   55,
+   52,
+   36
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "58"
+ },
+ "rc1k-0402-b4c157b10b045ef5": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   105,
+   120
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "140^\\circ"
+ },
+ "rc1k-0241-e487a9b0e0d6792e": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   89
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "0.09"
+ },
+ "rc1k-0242-35904c6d1ab6dcf8": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   140,
+   112,
+   144,
+   42
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "180"
+ },
+ "rc1k-0047-7e79f8ff34c7881e": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   400,
+   1540
+  ],
+  "modal_wrong_counts": [
+   5,
+   1
+  ],
+  "gold": "571"
+ },
+ "rc1k-0048-8a6e7ff4c8f4c497": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   1
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0282-929d09b50b3e5941": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2.24"
+ },
+ "rc1k-0283-d17a8810f15fe565": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "baking"
+ },
+ "rc1k-0197-b0bc5783ebf84c78": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   24,
+   25,
+   18,
+   28
+  ],
+  "modal_wrong_counts": [
+   3,
+   3,
+   1,
+   1
+  ],
+  "gold": "33"
+ },
+ "rc1k-0198-9de274146a627841": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   200
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "396"
+ },
+ "rc1k-0080-0aa0431818d59acb": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-1216"
+ },
+ "rc1k-0082-d958607ae88cabec": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   7113792329,
+   7111317192329
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "7317192329"
+ },
+ "rc1k-0122-f84f6af6c40eab51": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   695,
+   781
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "891"
+ },
+ "rc1k-0123-a29b66d6b12285b1": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   3
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "\\sqrt{57}"
+ },
+ "rc1k-0436-41e5bd5221dc77be": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   3
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "27a^2"
+ },
+ "rc1k-0437-5175ea8b30ff930e": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   201,
+   14
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "101"
+ },
+ "rc1k-0361-1ab141710a9c17d1": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "100"
+ },
+ "rc1k-0362-efdaa53729114a64": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "907"
+ },
+ "rc1k-0165-b913211d3b404162": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   60,
+   95,
+   280,
+   50,
+   40
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "45"
+ },
+ "rc1k-0166-3b10c0dffd7bb74a": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   651,
+   600
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "745"
+ },
+ "rc1k-0041-330a700b7212b38d": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   0
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "1"
+ },
+ "rc1k-0042-c1658661b1e7ca64": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "\\sqrt{2}"
+ },
+ "rc1k-0314-1c76ea15af15dca2": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   582,
+   552,
+   333
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "537"
+ },
+ "rc1k-0316-340e23f802613479": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   169,
+   5,
+   3
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "11"
+ },
+ "rc1k-0443-9c50c9d6485a0c82": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   14
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "21"
+ },
+ "rc1k-0444-f00d71d5ac3b9986": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   23,
+   0,
+   15
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "75"
+ },
+ "rc1k-0273-41ce6b8510f92c9e": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   88,
+   41
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "-88"
+ },
+ "rc1k-0274-c459de23aef6619d": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   22
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "23"
+ },
+ "rc1k-0325-12703d684430061d": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   90
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "30"
+ },
+ "rc1k-0326-9faee951ce9d0f90": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   403,
+   427,
+   4
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "407"
+ },
+ "rc1k-0188-b737c27b2d4a2736": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   2065,
+   2063
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "2111"
+ },
+ "rc1k-0190-1fdff8750d1a4671": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "II"
+ },
+ "rc1k-0033-802ac66ead9829e2": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   993
+  ],
+  "modal_wrong_counts": [
+   7,
+   1
+  ],
+  "gold": "0.5"
+ },
+ "rc1k-0034-50599bda65ec47a2": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "1001"
+ },
+ "rc1k-0426-d405f7cb4c4cbe56": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   72
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "36^\\circ"
+ },
+ "rc1k-0428-2434ff38077e2fe3": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   6096455,
+   9,
+   44
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "8"
+ },
+ "rc1k-0369-64934f8880c10065": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   89,
+   99
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "1"
+ },
+ "rc1k-0370-a04a122e72905974": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   400,
+   600
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "200"
+ },
+ "rc1k-0000-2504c070fc7836f6": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   13,
+   8,
+   17,
+   10,
+   9
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "11"
+ },
+ "rc1k-0002-d8b846e9efba543a": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   4018,
+   3,
+   1
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0232-e4fbc9d723cadf8d": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "0.0"
+ },
+ "rc1k-0233-e33a451d80578b70": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "7.937"
+ },
+ "rc1k-0071-1fac7c1a2376e0b7": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   13,
+   6,
+   10,
+   12
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1,
+   1
+  ],
+  "gold": "11"
+ },
+ "rc1k-0072-a19cf28ba9839a1f": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "negative"
+ },
+ "rc1k-0297-69fb988b6a33608b": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-100"
+ },
+ "rc1k-0298-b43264919cb77fe8": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   78,
+   84,
+   81,
+   57
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1,
+   1
+  ],
+  "gold": "72"
+ },
+ "rc1k-0347-6ff5e07dd278bcad": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "0"
+ },
+ "rc1k-0348-4e3feebe12fc0697": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   21,
+   20
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "19"
+ },
+ "rc1k-0208-672ec916869878db": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "a_n = n"
+ },
+ "rc1k-0209-9099583f07e16db1": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   1002,
+   672,
+   1007
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "916"
+ },
+ "rc1k-0403-fe79589e96120543": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "870"
+ },
+ "rc1k-0404-9ddd6db4a682e617": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "2"
+ },
+ "rc1k-0392-b6d5fd9744b9acc4": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   12,
+   32,
+   6
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "16"
+ },
+ "rc1k-0393-f1b5e8fdc095099b": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   392,
+   492
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "391.5"
+ },
+ "rc1k-0251-605ebfa13fbafc74": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   25,
+   93,
+   5,
+   13,
+   39,
+   22
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "17"
+ },
+ "rc1k-0253-c0ecddd04fa86216": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   8,
+   10,
+   9
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "7"
+ },
+ "rc1k-0053-a61ca47e0098d952": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "Varya"
+ },
+ "rc1k-0054-b5e19aa4b8fcc7f0": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "1985"
+ },
+ "rc1k-0061-fe5a8624a3e3b701": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   508535,
+   1008,
+   504,
+   1015056,
+   672
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "508536"
+ },
+ "rc1k-0062-d4b463bff8f35393": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   5,
+   9,
+   10
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "1"
+ },
+ "rc1k-0097-c27f5c27d580874e": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   3769,
+   3801,
+   3770
+  ],
+  "modal_wrong_counts": [
+   4,
+   1,
+   1
+  ],
+  "gold": "1200\\pi"
+ },
+ "rc1k-0098-f275782ff0184e2a": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   14,
+   16,
+   20
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "11"
+ },
+ "rc1k-0411-326b32aaea5fbe19": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   679,
+   500,
+   1000
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "666"
+ },
+ "rc1k-0412-ee0d2687d7462920": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "f(x)=x+c"
+ },
+ "rc1k-0384-6069529b197aa790": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   108
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0385-a376f36f2a444cfa": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   2011
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2017"
+ },
+ "rc1k-0146-aa85a6cb3f312e24": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   34
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "8"
+ },
+ "rc1k-0147-f1af4c4655f735f9": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   11
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "17.1875\\%"
+ },
+ "rc1k-0337-c41a32cb3b561594": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "120"
+ },
+ "rc1k-0338-36bf93ab8718f690": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   2008
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "P_{2007}"
+ },
+ "rc1k-0420-ca4ddf87d4438b21": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   21
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "22"
+ },
+ "rc1k-0421-95c21de2d5751690": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "10"
+ },
+ "rc1k-0016-456ccfc7d3396378": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   100,
+   10
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "26"
+ },
+ "rc1k-0017-05b3e24ae84ed34e": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   7,
+   1
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "15"
+ },
+ "rc1k-0218-c75982ea9c4c2259": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "1"
+ },
+ "rc1k-0219-32127ea86a8b982c": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   153,
+   300
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "306"
+ },
+ "rc1k-0069-2567019dd52bce96": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   45
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "30"
+ },
+ "rc1k-0070-51ac99ba79adc156": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "\\sqrt{2}"
+ },
+ "rc1k-0262-17fa035d0c51293d": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   100,
+   50
+  ],
+  "modal_wrong_counts": [
+   6,
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0263-6c8eb38093ea7123": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   3,
+   4
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "25"
+ },
+ "rc1k-0449-c5b1f922bf0c89e4": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   512,
+   256,
+   9
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "34"
+ },
+ "rc1k-0450-d885b34f45ebabc3": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   6,
+   7,
+   11
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "10"
+ },
+ "rc1k-0173-9617d1b844cdad2c": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   14
+  ],
+  "modal_wrong_counts": [
+   4,
+   2
+  ],
+  "gold": "36"
+ },
+ "rc1k-0174-257726bdab710341": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   30,
+   10,
+   20
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "18"
+ },
+ "rc1k-0027-be2017aee65ef44f": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "baking"
+ },
+ "rc1k-0028-6fdd280bf5fc11b5": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   214,
+   194,
+   246
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "234"
+ },
+ "rc1k-0154-845975950314f4f5": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   5
+  ],
+  "modal_wrong_counts": [
+   4,
+   3
+  ],
+  "gold": "3"
+ },
+ "rc1k-0155-c60bf35d5eadad5b": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   8,
+   5,
+   9,
+   7
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "6"
+ },
+ "rc1k-0458-d48082190bc695e8": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0459-a1bd79fa0f4e375e": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   3129
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "260"
+ },
+ "rc1k-0308-e28797401d5bbc34": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   25,
+   8100,
+   100,
+   40,
+   7
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "4\\pi"
+ },
+ "rc1k-0309-10841c4d077118ba": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   18,
+   12,
+   100,
+   16
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1,
+   1
+  ],
+  "gold": "r = 26"
+ },
+ "rc1k-0106-fd277d8a3019144c": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   11,
+   20
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "10"
+ },
+ "rc1k-0107-4e7c8d3dfb0a0c20": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   1296
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "1969"
+ },
+ "rc1k-0359-f8d2025faed7159e": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   65,
+   33
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "63"
+ },
+ "rc1k-0360-952fdc5351532ce8": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   35,
+   40,
+   45
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "30"
+ },
+ "rc1k-0211-33e6189f306b230a": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "k"
+ },
+ "rc1k-0213-6f43daf7eecd9e59": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   21,
+   31,
+   28,
+   24,
+   25
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "33"
+ },
+ "rc1k-0295-af8b9506acc82ecd": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   7,
+   17,
+   13,
+   27,
+   18
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "16"
+ },
+ "rc1k-0296-5a6c5b8d2746e311": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   8,
+   15,
+   4
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0350-afa7ac0bb899333e": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   55
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "60"
+ },
+ "rc1k-0351-b086a4c3d250c068": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   304920
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "110880"
+ },
+ "rc1k-0051-b98d133202f25d55": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0052-c068b0c6b68023b4": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   63,
+   4019,
+   2010
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0390-fb0d488087421741": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "2"
+ },
+ "rc1k-0391-19887287816fe811": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   180,
+   108
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "198^\\circ"
+ },
+ "rc1k-0405-f6c14c9ae58eedb2": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "8 \\sqrt{5}"
+ },
+ "rc1k-0406-adf810fc557d1f63": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   86400
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "8640"
+ },
+ "rc1k-0254-156b6e30abd6a44d": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   6
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "5"
+ },
+ "rc1k-0255-bd8b917fb630643b": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   673,
+   11
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "680"
+ },
+ "rc1k-0381-1155a13a532598ab": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   7,
+   4
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "6"
+ },
+ "rc1k-0382-d2992c5ef8750037": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   66
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "68"
+ },
+ "rc1k-0414-b25f8d4840b2fe06": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   60,
+   120
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "90"
+ },
+ "rc1k-0415-558f25d8cb25b9b9": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "110880"
+ },
+ "rc1k-0059-970772470f9fb16f": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   3,
+   6
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "2\\sqrt{6}"
+ },
+ "rc1k-0060-6e99996f29f29bbd": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   45,
+   60,
+   40
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "30^\\circ"
+ },
+ "rc1k-0099-5546218057ddff63": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "\\sqrt{3}"
+ },
+ "rc1k-0100-8f4c9d95b6101404": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2n+1"
+ },
+ "rc1k-0339-8f23a4b93f993915": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   3017,
+   2682
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "4022"
+ },
+ "rc1k-0341-8b1b9fbbaca39b0b": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   198,
+   52,
+   102
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1
+  ],
+  "gold": "100"
+ },
+ "rc1k-0144-2c1a7a8e301b6809": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "11"
+ },
+ "rc1k-0145-80c770dee0b8cf09": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "342"
+ },
+ "rc1k-0067-ebdb7f4ab924ee0a": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "35"
+ },
+ "rc1k-0068-a4cbde1e0a4c9080": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   70,
+   64,
+   108,
+   120
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "76"
+ },
+ "rc1k-0422-a7403ee25594aef8": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   7
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "6"
+ },
+ "rc1k-0423-c09df20f676481e9": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   28,
+   1
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "35"
+ },
+ "rc1k-0220-4253c6a7834ad029": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   0
+  ],
+  "modal_wrong_counts": [
+   6,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0221-2b3e1b6064adbdb9": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   737
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "481"
+ },
+ "rc1k-0013-699e6fb238b953ab": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "n = 2^k"
+ },
+ "rc1k-0015-18c75a86c908be62": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   92,
+   28,
+   90,
+   25,
+   199,
+   118
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "108"
+ },
+ "rc1k-0175-5907390dffbb729c": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   134,
+   674
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "925"
+ },
+ "rc1k-0177-45eef34f44c0e75e": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-1216"
+ },
+ "rc1k-0029-728df9650f645b85": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   8,
+   16,
+   32
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "24 \\pi"
+ },
+ "rc1k-0030-db7141200673b114": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   24,
+   4372
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "8"
+ },
+ "rc1k-0447-074c43e942c64d0d": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   13
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "20"
+ },
+ "rc1k-0448-3ad40890eec41df5": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "ambient"
+ },
+ "rc1k-0260-75dca8e4909f7a9c": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "5"
+ },
+ "rc1k-0261-0b67b8efae4d63c6": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   4
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0456-cdaeade5c7dc1907": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   9281706
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "60718293"
+ },
+ "rc1k-0457-01ca6864aa9f38a3": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   1,
+   2
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "-0.2"
+ },
+ "rc1k-0310-dff54d129b7586f4": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   0
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "1"
+ },
+ "rc1k-0311-4a8d7b5675d28ed3": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   3,
+   4,
+   1
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0152-fb9864c7f9b87168": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   1
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "0"
+ },
+ "rc1k-0153-5a482a55b9392dc7": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   10,
+   2
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "1"
+ },
+ "rc1k-0357-8bf372d4173bd266": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   57,
+   9,
+   6
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0358-f3d114a2016b5b8b": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   12,
+   10
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "11"
+ },
+ "rc1k-0108-ad400aa71f181152": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   8
+  ],
+  "modal_wrong_counts": [
+   8
+  ],
+  "gold": "7"
+ },
+ "rc1k-0111-ee89081acce76bd6": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "Vesna"
+ },
+ "rc1k-0247-0967b3dff092b1e8": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   26,
+   0,
+   28,
+   35,
+   51,
+   30
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "31"
+ },
+ "rc1k-0248-f382dfc9527bde7e": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   20,
+   37451
+  ],
+  "modal_wrong_counts": [
+   6,
+   1,
+   1
+  ],
+  "gold": "-0.2"
+ },
+ "rc1k-0407-d2ed854e8f3b5b68": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   1392840
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "1340840"
+ },
+ "rc1k-0408-35129bd79f18c215": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   64
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "100\\pi"
+ },
+ "rc1k-0101-bebb0268fcf7e091": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   99,
+   1,
+   15
+  ],
+  "modal_wrong_counts": [
+   5,
+   2,
+   1
+  ],
+  "gold": "95"
+ },
+ "rc1k-0102-f5f29f6e2c7ed88d": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "109989"
+ },
+ "rc1k-0057-43cc4ac7e50ff05d": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   13,
+   15
+  ],
+  "modal_wrong_counts": [
+   4,
+   3
+  ],
+  "gold": "14"
+ },
+ "rc1k-0058-eebd970c63ba3b12": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   39,
+   19,
+   20
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "38"
+ },
+ "rc1k-0293-fd78bcfaf8012251": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   100,
+   69,
+   102
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "68^\\circ"
+ },
+ "rc1k-0294-87b27efec9793d15": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   150
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "202.5"
+ },
+ "rc1k-0462-be94b5c723b987ed": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   66,
+   45
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "120"
+ },
+ "rc1k-0463-a6dcf2c3c19b3708": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2"
+ },
+ "rc1k-0203-d83210eba398104c": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   22,
+   38
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "37"
+ },
+ "rc1k-0204-fc5c1e1d63239d12": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   0
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "-1"
+ },
+ "rc1k-0150-38095d9f4da112e5": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   998,
+   999,
+   1997
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "665"
+ },
+ "rc1k-0151-a20811c3f2a08ac1": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   90,
+   360
+  ],
+  "modal_wrong_counts": [
+   3,
+   2
+  ],
+  "gold": "180"
+ },
+ "rc1k-0214-7a7055f807255302": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   27,
+   12
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "9"
+ },
+ "rc1k-0215-6d5b05457798b7db": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "\\pi"
+ },
+ "rc1k-0142-faca846c8df618c4": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   45,
+   60
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "30^\\circ"
+ },
+ "rc1k-0143-20cf0b3cddb6cb69": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2k-1"
+ },
+ "rc1k-0342-bedac79d997411f9": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   5,
+   6
+  ],
+  "modal_wrong_counts": [
+   4,
+   4
+  ],
+  "gold": "7"
+ },
+ "rc1k-0343-cb9f302ba6cfd91f": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   11,
+   16,
+   112,
+   28
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "56"
+ },
+ "rc1k-0301-13624af3d25bca63": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   3
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "1001001"
+ },
+ "rc1k-0302-c714293e74194faf": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2^{n-1}"
+ },
+ "rc1k-0093-5fdc1b013d8ef02e": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "1/32"
+ },
+ "rc1k-0094-c91df92f5fbf715d": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   2
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "6 \\pi^2"
+ },
+ "rc1k-0256-422457947ea6dec9": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   2,
+   4
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1
+  ],
+  "gold": "\\sqrt{7}-1"
+ },
+ "rc1k-0257-772089870051ad4e": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   1,
+   2,
+   17
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0388-a1a8e52fbcb0c93e": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   2016,
+   2012
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "2017"
+ },
+ "rc1k-0389-3f50fc077085de41": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "n(n+1)"
+ },
+ "rc1k-0454-951dbad816dd0ab8": {
+  "avg": 1.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "-4"
+ },
+ "rc1k-0455-a176f44f44d006bf": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   10204
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0267-dec5ef8adb9d3404": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "a^3 - 3ab"
+ },
+ "rc1k-0268-28b0edf4590e476e": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   2226,
+   2441409
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "30"
+ },
+ "rc1k-0022-9d094ffb5ce914f5": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "400"
+ },
+ "rc1k-0023-42715a4e7185efa6": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   8,
+   4
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "5"
+ },
+ "rc1k-0178-762261ab9d68ff2d": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   1
+  ],
+  "modal_wrong_counts": [
+   5,
+   1
+  ],
+  "gold": "2"
+ },
+ "rc1k-0179-b4897b60e512c4a0": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "9"
+ },
+ "rc1k-0011-1cb4be2e8b3bd60c": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   318
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "330"
+ },
+ "rc1k-0012-48fcd152dfac207f": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   3,
+   1
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0222-c87d15c5c1ed989b": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   1088,
+   252,
+   992,
+   1024
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "40"
+ },
+ "rc1k-0223-313316ce5ee73173": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   21
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "22"
+ },
+ "rc1k-0416-d1491db85d87ade5": {
+  "avg": 0.75,
+  "n": 4,
+  "modal_wrong": [
+   166
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "266"
+ },
+ "rc1k-0417-64eba067ab410f02": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   29,
+   49
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "61"
+ },
+ "rc1k-0065-d4dc17584c9482a9": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   7
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "6"
+ },
+ "rc1k-0066-41e3e8b203b72643": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "22"
+ },
+ "rc1k-0112-72b506972d3c7e88": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "6"
+ },
+ "rc1k-0113-cff2add4a27fa990": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   4,
+   0
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "-4"
+ },
+ "rc1k-0020-cede975e4a33104f": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   60,
+   90,
+   45
+  ],
+  "modal_wrong_counts": [
+   4,
+   1,
+   1
+  ],
+  "gold": "120"
+ },
+ "rc1k-0021-266b550f47f42436": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   1
+  ],
+  "modal_wrong_counts": [
+   1,
+   1
+  ],
+  "gold": "3:4"
+ },
+ "rc1k-0354-2c986ae882183503": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   9
+  ],
+  "modal_wrong_counts": [
+   7
+  ],
+  "gold": "0"
+ },
+ "rc1k-0356-a534a45942691137": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   150,
+   459,
+   592,
+   260
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "270"
+ },
+ "rc1k-0159-3eb08ae55dada4e4": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   33
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "22"
+ },
+ "rc1k-0160-ac6ac7d5e6358fc5": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   33,
+   7
+  ],
+  "modal_wrong_counts": [
+   2,
+   2
+  ],
+  "gold": "34"
+ },
+ "rc1k-0303-38c4c9099782632f": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   12
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "15"
+ },
+ "rc1k-0304-15b6ebe398ff61a8": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   184,
+   220,
+   189
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "160"
+ },
+ "rc1k-0103-99e169e52a5e27f2": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "z < x < y"
+ },
+ "rc1k-0105-fb8901d2042d4d3c": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "F_{n-1}"
+ },
+ "rc1k-0055-6546adb419b0df63": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   16
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "50"
+ },
+ "rc1k-0056-cdcbe0ebb0be3ee5": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   120,
+   45
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "60"
+ },
+ "rc1k-0249-e70b0fab8b63754d": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   29675520,
+   20598720,
+   9636480,
+   29940600,
+   30199600
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "30240000"
+ },
+ "rc1k-0250-6d967eb25a3a76b9": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "5\\sqrt{13}"
+ },
+ "rc1k-0409-e2df8077da43cc1e": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   840
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "800"
+ },
+ "rc1k-0410-51a3d273ef2c7255": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   7416,
+   43750,
+   29628,
+   29652
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "29776"
+ },
+ "rc1k-0148-9752cd61e2f5af3b": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   155
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "156"
+ },
+ "rc1k-0149-a829c6efd067b814": {
+  "avg": 0.75,
+  "n": 8,
+  "modal_wrong": [
+   15
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "8"
+ },
+ "rc1k-0206-8b13e37ab9d69537": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   10,
+   25
+  ],
+  "modal_wrong_counts": [
+   4,
+   1
+  ],
+  "gold": "37.5\\%"
+ },
+ "rc1k-0207-288a89aa442b45a8": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   1
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "\\sqrt{3}"
+ },
+ "rc1k-0460-0e036413dcf905fc": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   3,
+   2,
+   18,
+   26244
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "108"
+ },
+ "rc1k-0461-0175e1400e2b8683": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   1865,
+   1893,
+   1877
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "1896"
+ },
+ "rc1k-0291-fb05e9d60df6b330": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   2,
+   3,
+   5
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "8"
+ },
+ "rc1k-0292-e7b9e410243d2de7": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   105
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "15"
+ },
+ "rc1k-0344-18dd8f02a750e741": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   120,
+   100,
+   156,
+   105
+  ],
+  "modal_wrong_counts": [
+   3,
+   2,
+   1,
+   1
+  ],
+  "gold": "58"
+ },
+ "rc1k-0346-d7b2d2b3ba3db8aa": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   22,
+   25
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "23"
+ },
+ "rc1k-0299-f5eb135b53e7efd6": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   1060,
+   1140,
+   400,
+   330,
+   1750,
+   179200
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "700"
+ },
+ "rc1k-0300-e60c45bfe33de045": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   23
+  ],
+  "modal_wrong_counts": [
+   3
+  ],
+  "gold": "21\\%"
+ },
+ "rc1k-0140-85a68aef8f3c05c4": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   69120
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "34560"
+ },
+ "rc1k-0141-af3b1a0faa0f0944": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   0
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "-n^{2}"
+ },
+ "rc1k-0216-1dd7d1f36424c9de": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   11900
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "517.39"
+ },
+ "rc1k-0217-856701638e194154": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   39
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "58"
+ },
+ "rc1k-0258-a0af52ee84c3fd41": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   55
+  ],
+  "modal_wrong_counts": [
+   4
+  ],
+  "gold": "54"
+ },
+ "rc1k-0259-35cd60cd9f075114": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   4
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "1"
+ },
+ "rc1k-0386-39fb691efe4a45c3": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "Saturday"
+ },
+ "rc1k-0387-4d2a4ce3bedb2ab3": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   2,
+   5
+  ],
+  "modal_wrong_counts": [
+   3,
+   1
+  ],
+  "gold": "n \\ge 3"
+ },
+ "rc1k-0095-0ef0f617415a8464": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [
+   8,
+   6,
+   5,
+   9
+  ],
+  "modal_wrong_counts": [
+   3,
+   3,
+   1,
+   1
+  ],
+  "gold": "4"
+ },
+ "rc1k-0096-80e5c2b3be62fa70": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   703,
+   0,
+   496,
+   249
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "gold": "504"
+ },
+ "rc1k-0025-b056ef84dbd3bd95": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   7875,
+   7030,
+   125
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "7031"
+ },
+ "rc1k-0026-868483e958eee121": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   20
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "31"
+ },
+ "rc1k-0180-5983a1b4c67d5dc0": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   668
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "404"
+ },
+ "rc1k-0181-65f94312f68da09a": {
+  "avg": 0.5,
+  "n": 8,
+  "modal_wrong": [
+   2,
+   1,
+   0
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "3"
+ },
+ "rc1k-0264-b3574af9b87b70b2": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "2^{n-1}"
+ },
+ "rc1k-0265-1cd7517fc41d97b3": {
+  "avg": 1.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "0.3"
+ },
+ "rc1k-0451-aeef9a4e740b1160": {
+  "avg": 0.5,
+  "n": 4,
+  "modal_wrong": [
+   180
+  ],
+  "modal_wrong_counts": [
+   2
+  ],
+  "gold": "60"
+ },
+ "rc1k-0453-3c4d853a6c0f0791": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   3,
+   6
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "\\sqrt{2}"
+ },
+ "rc1k-0063-be3057d746e7c899": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   4081,
+   4140,
+   4080
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "4064"
+ },
+ "rc1k-0064-329bb8c66e033f86": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   1
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "4.36"
+ },
+ "rc1k-0224-b8f7b6b8c099c77c": {
+  "avg": 0.875,
+  "n": 8,
+  "modal_wrong": [
+   2
+  ],
+  "modal_wrong_counts": [
+   1
+  ],
+  "gold": "\\sqrt{5}"
+ },
+ "rc1k-0225-94044fa2a86eff5d": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   105,
+   696,
+   572
+  ],
+  "modal_wrong_counts": [
+   3,
+   1,
+   1
+  ],
+  "gold": "106"
+ },
+ "rc1k-0009-eaf6eea1bb16ca4f": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "y^2 = x^2"
+ },
+ "rc1k-0010-bd97794a05aae64f": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   7,
+   0
+  ],
+  "modal_wrong_counts": [
+   3,
+   2
+  ],
+  "gold": "15"
+ },
+ "rc1k-0418-385febf08c67d89e": {
+  "avg": 0.25,
+  "n": 4,
+  "modal_wrong": [
+   2688,
+   21
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "12"
+ },
+ "rc1k-0419-a77c642467bcea72": {
+  "avg": 0.0,
+  "n": 4,
+  "modal_wrong": [
+   6,
+   5,
+   18
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1
+  ],
+  "gold": "\\sqrt{10}"
+ },
+ "rc1k-0018-5cac4f1ffb2ad355": {
+  "avg": 0.25,
+  "n": 8,
+  "modal_wrong": [
+   140,
+   380,
+   340
+  ],
+  "modal_wrong_counts": [
+   2,
+   2,
+   1
+  ],
+  "gold": "300"
+ },
+ "rc1k-0019-9ebde79282dd64ac": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   141988,
+   14,
+   159748,
+   142,
+   141980,
+   143
+  ],
+  "modal_wrong_counts": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "1.4.1988"
+ },
+ "rc1k-0352-11785e06c854e760": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   10,
+   11,
+   7
+  ],
+  "modal_wrong_counts": [
+   4,
+   2,
+   1
+  ],
+  "gold": "9"
+ },
+ "rc1k-0353-ec256383fe9bfec5": {
+  "avg": 0.125,
+  "n": 8,
+  "modal_wrong": [
+   13,
+   125,
+   8,
+   7
+  ],
+  "modal_wrong_counts": [
+   4,
+   1,
+   1,
+   1
+  ],
+  "gold": "10 \\%"
+ },
+ "rc1k-0114-ec2b4dd1ecd7eedb": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   1939,
+   1035,
+   3975
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1
+  ],
+  "gold": "3985"
+ },
+ "rc1k-0115-c0343e9b1f7d1086": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   1080,
+   108,
+   12960,
+   56016,
+   243
+  ],
+  "modal_wrong_counts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gold": "5184"
+ },
+ "rc1k-0305-9c3fe0f7b9d0fa64": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   10,
+   12
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "13"
+ },
+ "rc1k-0306-e943557fe5b0db29": {
+  "avg": 0.0,
+  "n": 8,
+  "modal_wrong": [],
+  "modal_wrong_counts": [],
+  "gold": "AMR"
+ },
+ "rc1k-0156-766d0d2636e805d4": {
+  "avg": 0.625,
+  "n": 8,
+  "modal_wrong": [
+   6,
+   9
+  ],
+  "modal_wrong_counts": [
+   2,
+   1
+  ],
+  "gold": "5"
+ },
+ "rc1k-0157-5d21fc7bb7ab99af": {
+  "avg": 0.375,
+  "n": 8,
+  "modal_wrong": [
+   2023
+  ],
+  "modal_wrong_counts": [
+   5
+  ],
+  "gold": "2033"
+ }
+}

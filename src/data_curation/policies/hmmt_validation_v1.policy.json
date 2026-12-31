@@ -1,0 +1,408 @@
+{
+  "format_version": 1,
+  "name": "hmmt_validation_v1",
+  "require_answer_reviews": true,
+  "answer_reviews": {
+    "path": "data_curation/decisions/hmmt_validation_v1.answer_reviews.json",
+    "sha256": "96b56cb51e9a282234c9ac1f3dccb79e5698330fc76a80c15e42805d7ea7ffd3"
+  },
+  "sources": [
+    {
+      "name": "hmmt_feb_2023",
+      "path": "harness/datasets/hmmt_feb_2023.json",
+      "rows": 30,
+      "sha256": "4587d77afacb84b2dfef8b6ff71f700fbf8471e416375def19d331e1fcfbabda"
+    },
+    {
+      "name": "hmmt_feb_2024",
+      "path": "harness/datasets/hmmt_feb_2024.json",
+      "rows": 30,
+      "sha256": "1422ddd81788faaaab59ec8c32f10173f6027a0cbe6b04062224395bc440e9f9"
+    },
+    {
+      "name": "hmmt_feb_2025",
+      "path": "harness/datasets/hmmt_feb_2025.json",
+      "rows": 30,
+      "sha256": "3c83045a3b18591bfba5aaf88ac9d49aaac13d40d9babbfa9b402b639a110b60"
+    },
+    {
+      "name": "hmmt_nov_2025",
+      "path": "harness/datasets/hmmt_nov_2025.json",
+      "rows": 30,
+      "sha256": "28b91abc06f1b14a3b0dd010eb0c90abe3ed0cec923132d733ebce068ee9c30b"
+    },
+    {
+      "name": "hmmt_feb_2026",
+      "path": "harness/datasets/hmmt_feb_2026.json",
+      "rows": 33,
+      "sha256": "cb5443ee3b16df167b701ab458f33ea606c572ee1d4a5ff19ad0ec1677a578f7"
+    }
+  ],
+  "corrections": [
+    {
+      "source": "hmmt_feb_2023",
+      "id": "15",
+      "field": "problem",
+      "find": "lowestnumbered",
+      "replacement": "lowest-numbered",
+      "reason": "Transcription spacing error."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "9",
+      "field": "problem",
+      "find": "a^{2} \\& =b-c <br>",
+      "replacement": "a^{2} &= b-c, \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "9",
+      "field": "problem",
+      "find": "b^{2} \\& =c-a, and <br>",
+      "replacement": "b^{2} &= c-a, \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "9",
+      "field": "problem",
+      "find": "c^{2} \\& =a-b",
+      "replacement": "c^{2} &= a-b",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "17",
+      "field": "problem",
+      "find": " (in the starred cell)",
+      "replacement": "",
+      "reason": "The absent star is unnecessary because the corner is specified."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "19",
+      "field": "problem",
+      "find": "\\& f(g(h(x)))=h(g(f(x)))=g(x), <br>",
+      "replacement": "& f(g(h(x)))=h(g(f(x)))=g(x), \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "19",
+      "field": "problem",
+      "find": "\\& g(h(f(x)))=f(h(g(x)))=h(x), and <br>",
+      "replacement": "& g(h(f(x)))=f(h(g(x)))=h(x), \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "19",
+      "field": "problem",
+      "find": "\\& h(f(g(x)))=g(f(h(x)))=f(x)",
+      "replacement": "& h(f(g(x)))=g(f(h(x)))=f(x)",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "30",
+      "field": "problem",
+      "find": "\\& \\angle P A B=\\angle P D A <br>",
+      "replacement": "& \\angle P A B=\\angle P D A \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "30",
+      "field": "problem",
+      "find": "\\& \\angle P A D=\\angle P D C <br>",
+      "replacement": "& \\angle P A D=\\angle P D C \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "30",
+      "field": "problem",
+      "find": "\\& \\angle P B A=\\angle P C B, and <br>",
+      "replacement": "& \\angle P B A=\\angle P C B, \\\\",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2024",
+      "id": "30",
+      "field": "problem",
+      "find": "\\& \\angle P B C=\\angle P C D",
+      "replacement": "& \\angle P B C=\\angle P C D",
+      "reason": "Repair aligned LaTeX."
+    },
+    {
+      "source": "hmmt_feb_2025",
+      "id": "12",
+      "field": "problem",
+      "find": "Kevin the frog in on",
+      "replacement": "Kevin the frog is on",
+      "reason": "Transcription grammar error."
+    },
+    {
+      "source": "hmmt_feb_2025",
+      "id": "12",
+      "field": "problem",
+      "find": "topright",
+      "replacement": "top-right",
+      "reason": "Transcription spacing error."
+    },
+    {
+      "source": "hmmt_feb_2025",
+      "id": "12",
+      "field": "problem",
+      "find": "Kelvin cannot",
+      "replacement": "Kevin cannot",
+      "reason": "Character-name typo."
+    },
+    {
+      "source": "hmmt_feb_2025",
+      "id": "24",
+      "field": "problem",
+      "truncate_at": "\n\n\\begin{tikzpicture}",
+      "reason": "Remove raw TikZ; the textual conditions are sufficient."
+    },
+    {
+      "source": "hmmt_nov_2025",
+      "id": "1",
+      "field": "problem",
+      "find": "\\overlien{BC}",
+      "replacement": "\\overline{BC}",
+      "reason": "LaTeX command typo."
+    },
+    {
+      "source": "hmmt_nov_2025",
+      "id": "18",
+      "field": "answer",
+      "expected": "8.5",
+      "replacement": "\\frac{17}{2}",
+      "reason": "Canonical exact rational answer."
+    },
+    {
+      "source": "hmmt_feb_2026",
+      "id": "27",
+      "field": "answer",
+      "expected": "74^\\circ",
+      "replacement": "74",
+      "reason": "Canonical numeric degree answer."
+    }
+  ],
+  "exclusions": {
+    "hmmt_feb_2023": {
+      "26": {
+        "reason": "Content duplicate of Reasoning Cache Stage-I training row 1620."
+      }
+    },
+    "hmmt_feb_2024": {
+      "21": {
+        "reason": "Essential arrangement diagram is absent."
+      }
+    },
+    "hmmt_feb_2026": {
+      "31": {
+        "reason": "Proof-style problem is incompatible with final-answer-only grading."
+      },
+      "32": {
+        "reason": "Proof-style multi-answer problem is incompatible with final-answer-only grading."
+      },
+      "33": {
+        "reason": "Proof-style problem is incompatible with final-answer-only grading."
+      }
+    }
+  },
+  "quality_reviews": {
+    "hmmt_nov_2025": {
+      "3": {
+        "flags": [
+          "missing_visual"
+        ],
+        "disposition": "keep",
+        "reason": "The displayed grid is an illustrative example; the counting conditions are complete without it."
+      }
+    }
+  },
+  "required_annotations": [
+    "topic"
+  ],
+  "annotations": {
+    "hmmt_feb_2023": {
+      "1": {"topic": "algebra"},
+      "2": {"topic": "number_theory"},
+      "3": {"topic": "algebra"},
+      "4": {"topic": "algebra"},
+      "5": {"topic": "number_theory"},
+      "6": {"topic": "algebra"},
+      "7": {"topic": "number_theory"},
+      "8": {"topic": "number_theory"},
+      "9": {"topic": "number_theory"},
+      "10": {"topic": "algebra"},
+      "11": {"topic": "combinatorics_probability"},
+      "12": {"topic": "combinatorics_probability"},
+      "13": {"topic": "combinatorics_probability"},
+      "14": {"topic": "combinatorics_probability"},
+      "15": {"topic": "combinatorics_probability"},
+      "16": {"topic": "combinatorics_probability"},
+      "17": {"topic": "number_theory"},
+      "18": {"topic": "combinatorics_probability"},
+      "19": {"topic": "combinatorics_probability"},
+      "20": {"topic": "combinatorics_probability"},
+      "21": {"topic": "geometry"},
+      "22": {"topic": "geometry"},
+      "23": {"topic": "geometry"},
+      "24": {"topic": "geometry"},
+      "25": {"topic": "geometry"},
+      "27": {"topic": "geometry"},
+      "28": {"topic": "geometry"},
+      "29": {"topic": "geometry"},
+      "30": {"topic": "geometry"}
+    },
+    "hmmt_feb_2024": {
+      "1": {"topic": "algebra"},
+      "2": {"topic": "algebra"},
+      "3": {"topic": "number_theory"},
+      "4": {"topic": "algebra"},
+      "5": {"topic": "algebra", "answer_schema": "ordered_pair"},
+      "6": {"topic": "number_theory"},
+      "7": {"topic": "number_theory"},
+      "8": {"topic": "algebra"},
+      "9": {"topic": "algebra", "answer_schema": "unordered_set"},
+      "10": {"topic": "number_theory"},
+      "11": {"topic": "combinatorics_probability"},
+      "12": {"topic": "combinatorics_probability"},
+      "13": {"topic": "combinatorics_probability"},
+      "14": {"topic": "combinatorics_probability"},
+      "15": {"topic": "combinatorics_probability"},
+      "16": {"topic": "combinatorics_probability"},
+      "17": {"topic": "combinatorics_probability"},
+      "18": {"topic": "combinatorics_probability"},
+      "19": {"topic": "combinatorics_probability"},
+      "20": {"topic": "combinatorics_probability"},
+      "22": {"topic": "geometry"},
+      "23": {"topic": "geometry"},
+      "24": {"topic": "geometry"},
+      "25": {"topic": "geometry"},
+      "26": {"topic": "geometry"},
+      "27": {"topic": "geometry"},
+      "28": {"topic": "geometry"},
+      "29": {"topic": "geometry"},
+      "30": {"topic": "geometry"}
+    },
+    "hmmt_feb_2025": {
+      "1": {"topic": "number_theory"},
+      "2": {"topic": "number_theory"},
+      "3": {"topic": "algebra"},
+      "4": {"topic": "algebra"},
+      "5": {"topic": "algebra"},
+      "6": {"topic": "number_theory"},
+      "7": {"topic": "algebra"},
+      "8": {"topic": "algebra"},
+      "9": {"topic": "number_theory"},
+      "10": {"topic": "algebra", "answer_schema": "unordered_set"},
+      "11": {"topic": "combinatorics_probability"},
+      "12": {"topic": "combinatorics_probability"},
+      "13": {"topic": "combinatorics_probability"},
+      "14": {"topic": "combinatorics_probability"},
+      "15": {"topic": "combinatorics_probability"},
+      "16": {"topic": "combinatorics_probability"},
+      "17": {"topic": "combinatorics_probability"},
+      "18": {"topic": "combinatorics_probability"},
+      "19": {"topic": "combinatorics_probability"},
+      "20": {"topic": "combinatorics_probability"},
+      "21": {"topic": "geometry"},
+      "22": {"topic": "geometry"},
+      "23": {"topic": "geometry"},
+      "24": {"topic": "geometry"},
+      "25": {"topic": "geometry"},
+      "26": {"topic": "geometry"},
+      "27": {"topic": "geometry"},
+      "28": {"topic": "geometry"},
+      "29": {"topic": "geometry"},
+      "30": {"topic": "geometry"}
+    },
+    "hmmt_nov_2025": {
+      "1": {"topic": "geometry"},
+      "2": {"topic": "combinatorics_probability"},
+      "3": {"topic": "combinatorics_probability"},
+      "4": {"topic": "algebra"},
+      "5": {"topic": "geometry"},
+      "6": {"topic": "combinatorics_probability"},
+      "7": {"topic": "number_theory"},
+      "8": {"topic": "geometry"},
+      "9": {"topic": "algebra"},
+      "10": {"topic": "combinatorics_probability"},
+      "11": {"topic": "algebra"},
+      "12": {"topic": "combinatorics_probability"},
+      "13": {"topic": "geometry"},
+      "14": {"topic": "number_theory"},
+      "15": {"topic": "combinatorics_probability"},
+      "16": {"topic": "geometry"},
+      "17": {"topic": "number_theory"},
+      "18": {"topic": "geometry"},
+      "19": {"topic": "combinatorics_probability"},
+      "20": {"topic": "geometry"},
+      "21": {"topic": "combinatorics_probability"},
+      "22": {"topic": "number_theory"},
+      "23": {"topic": "geometry"},
+      "24": {"topic": "number_theory"},
+      "25": {"topic": "combinatorics_probability"},
+      "26": {"topic": "geometry"},
+      "27": {"topic": "number_theory"},
+      "28": {"topic": "combinatorics_probability"},
+      "29": {"topic": "algebra"},
+      "30": {"topic": "geometry"}
+    },
+    "hmmt_feb_2026": {
+      "1": {"topic": "algebra"},
+      "2": {"topic": "number_theory"},
+      "3": {"topic": "number_theory"},
+      "4": {"topic": "algebra"},
+      "5": {"topic": "number_theory"},
+      "6": {"topic": "number_theory"},
+      "7": {"topic": "algebra"},
+      "8": {"topic": "number_theory"},
+      "9": {"topic": "algebra"},
+      "10": {"topic": "number_theory"},
+      "11": {"topic": "combinatorics_probability"},
+      "12": {"topic": "combinatorics_probability"},
+      "13": {"topic": "combinatorics_probability"},
+      "14": {"topic": "combinatorics_probability"},
+      "15": {"topic": "combinatorics_probability"},
+      "16": {"topic": "combinatorics_probability"},
+      "17": {"topic": "combinatorics_probability"},
+      "18": {"topic": "combinatorics_probability"},
+      "19": {"topic": "combinatorics_probability"},
+      "20": {"topic": "combinatorics_probability"},
+      "21": {"topic": "geometry"},
+      "22": {"topic": "geometry"},
+      "23": {"topic": "geometry"},
+      "24": {"topic": "geometry"},
+      "25": {"topic": "geometry"},
+      "26": {"topic": "geometry"},
+      "27": {"topic": "geometry"},
+      "28": {"topic": "geometry"},
+      "29": {"topic": "geometry"},
+      "30": {"topic": "geometry"}
+    }
+  },
+  "references": [
+    {
+      "path": "rl/data/reasoning_cache_stage1_train_clean.parquet",
+      "kind": "parquet",
+      "sha256": "c50fc2f193ea0035401bbcbff8c1e92740d799eb7bcb5bfab127fcf1cb8cce21"
+    },
+    {
+      "path": "rl/data/acereason_rc7k_clean.parquet",
+      "kind": "parquet",
+      "sha256": "7df150b74511f021b9b26ae17c54ede09cf190a3d50201a53ffcaf3fc7996fd0"
+    },
+    {
+      "path": "rl/data/acereason_940_train.parquet",
+      "kind": "parquet",
+      "sha256": "569fc34bda71939fd9ffb9a9c3de9659ec98e1c8d0175033ece0e820e7870e7a"
+    }
+  ]
+}

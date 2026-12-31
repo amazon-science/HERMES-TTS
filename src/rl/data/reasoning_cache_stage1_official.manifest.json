@@ -1,0 +1,18 @@
+{
+  "dataset": "HerrHruby/RCT-4B-RL-Stage-I",
+  "revision": "30fb7c75b0002cef318ad7a991c4156142ff9617",
+  "source": "https://huggingface.co/datasets/HerrHruby/RCT-4B-RL-Stage-I",
+  "files": {
+    "reasoning_cache_stage1_test_official.parquet": {
+      "rows": 128,
+      "sha256": "db4e67401b06192999949a9cbb66edeefdcc49e9a95b6500ed7abdc935c2d971",
+      "source_filename": "test.parquet"
+    },
+    "reasoning_cache_stage1_train_official.parquet": {
+      "rows": 5675,
+      "sha256": "65554af08989824859fabb74145efd91f451bf0ad80a08e03edfc13e34a767bd",
+      "source_filename": "train.parquet"
+    }
+  },
+  "policy": "Immutable local copies of the published Stage-I split. Do not overwrite or clean in place."
+}

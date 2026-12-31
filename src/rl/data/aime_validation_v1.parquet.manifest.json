@@ -1,0 +1,34 @@
+{
+  "format_version": 1,
+  "name": "aime_validation_v1",
+  "curated_json": {
+    "path": "staged_training/inference/datasets/curated/aime_validation_v1.json",
+    "rows": 90,
+    "sha256": "f2d1a137ea842a7a7a764426a77a5c9d9afd0c1ec508f92d2aa1fed40373c010"
+  },
+  "curation_manifest": {
+    "path": "staged_training/inference/datasets/curated/aime_validation_v1.manifest.json",
+    "sha256": "9153c718c2af9504d262c79c0551cf18adbfbb9df3469936751e230c7cf226b0"
+  },
+  "output": {
+    "path": "staged_training/rl/data/aime_validation_v1.parquet",
+    "rows": 90,
+    "sha256": "a8cb9b16b93dad88229a5a3cfdb60665d3eba908b4b23c82ea8910cefc0cb08f"
+  },
+  "counts": {
+    "by_answer_schema": {
+      "aime_integer_3digit": 90
+    },
+    "by_split": {
+      "aime_2024": 30,
+      "aime_2025": 30,
+      "aime_2026": 30
+    }
+  },
+  "settings": {
+    "data_source": "curated split name",
+    "source_order_preserved": true,
+    "unverified_answer": "error",
+    "unsupported_answer_schema": "error"
+  }
+}

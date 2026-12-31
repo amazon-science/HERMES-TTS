@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "description": "AceReason-940 answer-audit decisions read by sft/build_meta_rft.py --release, keyed by AceReason-Math row id. quarantine_wrong_gold: the gold is wrong. quarantine_high_risk: the gold is unresolved.",
+  "source": {
+    "path": "staged_training/rl/data/acereason_940_dedup_noeval.parquet",
+    "sha256": "bf5d63611ab7b606e29a4456960cad6ac95b1cb6009eb58dd3b69e3581d78b2b",
+    "rows": 929
+  },
+  "decisions": {
+    "16": "quarantine_wrong_gold",
+    "48": "quarantine_high_risk",
+    "175": "quarantine_wrong_gold",
+    "757": "quarantine_wrong_gold",
+    "4242": "quarantine_high_risk",
+    "5721": "quarantine_high_risk",
+    "9541": "quarantine_wrong_gold",
+    "11494": "quarantine_high_risk",
+    "14296": "quarantine_high_risk",
+    "14334": "quarantine_high_risk",
+    "14384": "quarantine_high_risk",
+    "15487": "quarantine_high_risk",
+    "16637": "quarantine_high_risk",
+    "18988": "quarantine_wrong_gold",
+    "19129": "quarantine_high_risk",
+    "19180": "quarantine_wrong_gold",
+    "20364": "quarantine_wrong_gold",
+    "21481": "quarantine_high_risk",
+    "26815": "quarantine_wrong_gold",
+    "27520": "quarantine_high_risk",
+    "34040": "quarantine_wrong_gold",
+    "34215": "quarantine_high_risk",
+    "36451": "quarantine_wrong_gold",
+    "36663": "quarantine_high_risk",
+    "36793": "quarantine_high_risk",
+    "41434": "quarantine_high_risk",
+    "44663": "quarantine_high_risk",
+    "44855": "quarantine_high_risk",
+    "45839": "quarantine_wrong_gold",
+    "46045": "quarantine_wrong_gold",
+    "46662": "quarantine_high_risk",
+    "49433": "quarantine_high_risk"
+  }
+}

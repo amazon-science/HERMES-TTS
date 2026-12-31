@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "name": "hmmt_validation_v1",
+  "curated_json": {
+    "path": "staged_training/inference/datasets/curated/hmmt_validation_v1.json",
+    "rows": 148,
+    "sha256": "efcbc2b96b2978c6b55fe4f7142917dab2da681f304ba5e315878f2524922494"
+  },
+  "curation_manifest": {
+    "path": "staged_training/inference/datasets/curated/hmmt_validation_v1.manifest.json",
+    "sha256": "c7478b47de09c1c60e1cde46ec97da35027cb65458a96cb204cfa60edae6fe04"
+  },
+  "output": {
+    "path": "staged_training/rl/data/hmmt_validation_v1.parquet",
+    "rows": 148,
+    "sha256": "87942eb917709b1694bdb309c56c1424f85679f328a85a544a85166439009028"
+  },
+  "counts": {
+    "by_answer_schema": {
+      "ordered_pair": 1,
+      "scalar_exact": 145,
+      "unordered_set": 2
+    },
+    "by_split": {
+      "hmmt_feb_2023": 29,
+      "hmmt_feb_2024": 29,
+      "hmmt_feb_2025": 30,
+      "hmmt_feb_2026": 30,
+      "hmmt_nov_2025": 30
+    }
+  },
+  "settings": {
+    "data_source": "curated split name",
+    "source_order_preserved": true,
+    "unverified_answer": "error",
+    "unsupported_answer_schema": "error"
+  }
+}

@@ -1,0 +1,42 @@
+# Shared Stage I settings, merged under every arm's config by train.py (arm keys win).
+model: Qwen/Qwen3-4B-Instruct-2507
+data_dir: outputs/datasets/warm_up_data_multimodel_capsweep   # default only; every arm config sets its own
+output_root: outputs/runs                    # per-arm checkpoints/logs land here
+
+# Sequence budget — MUST cover ~8K rollouts (TRL default max_length=1024 would truncate).
+max_length: 8192
+
+# Eval / logging cadence (all eval distributions evaluated together each eval).
+# eval_steps kept small so a run of a few hundred steps still gets several eval points.
+eval_steps: 20
+logging_steps: 5
+# Checkpoint AFTER EVERY EPOCH, model weights only. save_only_model skips the FSDP dist_cp
+# optimizer/model gather, which OOM'd the 40GB A100s for DPO/RPO ("NCCL Error 1", empty
+# pytorch_model_fsdp_0/). Paired with FULL_STATE_DICT (configs/fsdp.yaml), each checkpoint-<step>/ is
+# a consolidated from_pretrained-loadable dir (config.json + model.safetensors + tokenizer). No
+# optimizer state is saved, so these are eval/deploy checkpoints, not resume points.
+# NOTE: keep load_best_model_at_end unset/False -- it's incompatible with save_only_model+FSDP.
+save_strategy: epoch
+save_only_model: true
+eval_max_samples: 200                    # not read by train.py
+
+# Optim (shared across arms).
+# Effective batch size = per_device * grad_accum * world_size(8 GPUs) = 1*8*8 = 64.
+learning_rate: 1.0e-5
+num_train_epochs: 3
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+# WSD (warmup-stable-decay): warmup 10% -> stable at peak LR -> cosine decay.
+# transformers requires num_decay_steps (absolute) in lr_scheduler_kwargs; trainer_ext.WSDDecayStepsMixin
+# computes it from the resolved total-step count as round(decay_ratio * total_steps) and injects it.
+# stable phase = total - warmup - decay auto-fills. warmup_ratio -> warmup_steps in trainer.
+warmup_ratio: 0.1
+lr_scheduler_type: warmup_stable_decay
+wsd_decay_ratio: 0.1
+bf16: true
+# Activation checkpointing is handled by FSDP (configs/fsdp.yaml: fsdp_activation_checkpointing:
+# true). The HF trainer-arg gradient_checkpointing MUST stay false -- setting both is a hard
+# error ("can't be set to True simultaneously").
+gradient_checkpointing: false
+seed: 0
+report_to: wandb

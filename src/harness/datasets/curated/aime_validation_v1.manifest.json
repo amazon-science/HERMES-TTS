@@ -1,0 +1,129 @@
+{
+  "answer_reviews": {
+    "path": "data_curation/decisions/aime_validation_v1.answer_reviews.json",
+    "sha256": "23f1ba811e04a2d20d7b3ee871a5aba3f9cb0907d33ec350dbcbc1280a2a88cd"
+  },
+  "counts": {
+    "corrections_by_field": {
+      "answer": 19,
+      "problem": 25
+    },
+    "excluded_by_reason": {},
+    "input_by_source": {
+      "aime_2024": 30,
+      "aime_2025": 30,
+      "aime_2026": 30
+    },
+    "output_by_split": {
+      "aime_2024": 30,
+      "aime_2025": 30,
+      "aime_2026": 30
+    },
+    "output_by_topic": {
+      "algebra": 18,
+      "combinatorics_probability": 30,
+      "geometry": 27,
+      "number_theory": 15
+    }
+  },
+  "format_version": 1,
+  "name": "aime_validation_v1",
+  "output": {
+    "path": "staged_training/inference/datasets/curated/aime_validation_v1.json",
+    "rows": 90,
+    "sha256": "f2d1a137ea842a7a7a764426a77a5c9d9afd0c1ec508f92d2aa1fed40373c010"
+  },
+  "policy": {
+    "path": "data_curation/policies/aime_validation_v1.policy.json",
+    "sha256": "afd8fce52575312da3ea4f9855dd908c68c8e99f60d293978963d1385dd35b66"
+  },
+  "references": [
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/acereason_940_train.parquet",
+      "rows": 940,
+      "sha256": "569fc34bda71939fd9ffb9a9c3de9659ec98e1c8d0175033ece0e820e7870e7a"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/acereason_940_dedup_noeval.parquet",
+      "rows": 897,
+      "sha256": "4a518cd2670797e20deaf936c54382b8012bea79c570c9beed397a25230c4184"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/acereason_rc7k_clean.parquet",
+      "rows": 7212,
+      "sha256": "7df150b74511f021b9b26ae17c54ede09cf190a3d50201a53ffcaf3fc7996fd0"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/acereason_rc7k_dedup_noeval.parquet",
+      "rows": 6992,
+      "sha256": "09d141ffce31306eb726406a927c3f014b9010c3cd45c5db53c586a59e2a4159"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/reasoning_cache_stage1_train_official.parquet",
+      "rows": 5675,
+      "sha256": "65554af08989824859fabb74145efd91f451bf0ad80a08e03edfc13e34a767bd"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/reasoning_cache_stage1_train_clean.parquet",
+      "rows": 5496,
+      "sha256": "c50fc2f193ea0035401bbcbff8c1e92740d799eb7bcb5bfab127fcf1cb8cce21"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/archive/2026-08-01_pre_rc_cleanup/acereason_rc7k_train.parquet",
+      "rows": 7218,
+      "sha256": "2a1638d14c75097aa919b3106110ea4dacf0c9882e3a75978217cff2bf22d447"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/archive/2026-08-01_pre_rc_cleanup/acereason_rc7k_invj.parquet",
+      "rows": 7218,
+      "sha256": "d3399561f0a67f3835ece1afc114abd738da7b0b2317f21ff96464281bd599de"
+    }
+  ],
+  "settings": {
+    "canonical_id": "SOURCE_NAME:SOURCE_ID",
+    "deduplication": "reject NFKC/case/whitespace or reviewed alphanumeric prompt matches",
+    "reference_leakage": "error",
+    "source_order_preserved": true,
+    "unreviewed_quality_flags": "error"
+  },
+  "sources": [
+    {
+      "name": "aime_2024",
+      "path": "staged_training/inference/datasets/aime_2024.json",
+      "rows": 30,
+      "sha256": "0d73d680162d0367e7da5afb3de1d4a3824df0fdaf5e1457802aba64df52443d"
+    },
+    {
+      "name": "aime_2025",
+      "path": "staged_training/inference/datasets/aime_2025.json",
+      "rows": 30,
+      "sha256": "5304bc4f5aa3500290f1a79cb46eddecd0960e6191a0e980aa3193ab59ad8683"
+    },
+    {
+      "name": "aime_2026",
+      "path": "staged_training/inference/datasets/aime_2026.json",
+      "rows": 30,
+      "sha256": "d49ea44a25a914a54e7f54edcb7f092954505dca1c0b5debd1d339516f03031c"
+    }
+  ],
+  "summary": {
+    "annotations": 90,
+    "answer_reviews": 90,
+    "corrections": 44,
+    "excluded_rows": 0,
+    "input_rows": 90,
+    "loose_duplicate_groups": 0,
+    "normalized_duplicate_groups": 0,
+    "output_rows": 90,
+    "quality_reviews": 0,
+    "reference_leakage_rows": 0
+  }
+}

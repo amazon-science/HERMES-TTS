@@ -1,0 +1,10 @@
+Report the result of the task you just solved. Keep the report self-contained and concise. Include only the decisive findings, not the full derivation.
+
+### OUTPUT
+
+### RESULT
+Scope: <briefly identify what was solved or checked, including essential context>
+
+Finding: <one or two concise sentences with the conclusion and decisive justification>
+
+Answer: \boxed{<answer>}

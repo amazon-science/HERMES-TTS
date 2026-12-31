@@ -1,0 +1,26 @@
+# accelerate FSDP config for RFT (SFT) full fine-tuning of Qwen3-4B on 8x A100-40GB.
+# IDENTICAL to fsdp.yaml EXCEPT fsdp_offload_params: false. RFT has NO resident reference
+# model (unlike DPO/RPO); the 4B + optimizer states + 8K activations measured ~21GB/40GB per GPU
+# WITH offload, so the ~1.5-3x step-time cost of offload buys nothing here. Numerics are identical.
+# Use ONLY for the RFT arms (DPO/RPO need fsdp.yaml's offload for their ref model + full-vocab CE).
+compute_environment: LOCAL_MACHINE
+distributed_type: FSDP
+downcast_bf16: 'no'
+machine_rank: 0
+main_training_function: main
+mixed_precision: bf16
+num_machines: 1
+num_processes: 8
+rdzv_backend: static
+same_network: true
+use_cpu: false
+fsdp_config:
+  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP
+  fsdp_transformer_layer_cls_to_wrap: Qwen3DecoderLayer
+  fsdp_sharding_strategy: FULL_SHARD
+  fsdp_state_dict_type: FULL_STATE_DICT
+  fsdp_offload_params: false
+  fsdp_use_orig_params: true
+  fsdp_cpu_ram_efficient_loading: true
+  fsdp_sync_module_states: true
+  fsdp_activation_checkpointing: true

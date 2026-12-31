@@ -1,0 +1,91 @@
+# --- secrets -----------------------------------------------------------------
+# Bedrock bearer tokens and wandb API keys.
+**/wandb.env
+**/bedrock*.env
+
+# --- virtualenvs -------------------------------------------------------------
+# No trailing slash: these are sometimes symlinks, and a trailing slash matches
+# only real directories, which is how they once got committed by accident.
+# Reproduce with setup_env.sh + requirements.lock.txt (.venv_verl), or
+# requirements-unified.lock.txt / requirements-bedrock.txt.
+src/.venv*
+
+# --- model weights and prepared checkpoints (140 GB+) ------------------------
+src/rl/merged/
+src/rl/prepared/
+src/**/checkpoints/
+
+# --- generated outputs -------------------------------------------------------
+# Rollout JSONL, metrics and shards are regenerable and large.
+src/**/outputs/
+src/**/logs/
+src/**/wandb/
+src/**/metrics/
+src/*.log
+
+# --- reproducible data -------------------------------------------------------
+# Parquet is rebuilt by the data_curation builders from pinned revisions; the small
+# *.idx.json / *.manifest.json / *.audit.json provenance sidecars stay tracked.
+src/rl/data/**/*.parquet
+# Third-party benchmark statements and golds are not redistributed: build_benchmarks.py
+# reads them from here and records the upstream revision in a manifest.
+src/benchmarks/raw/
+src/benchmarks/datasets/
+# build_benchmarks.py's OUTPUT carries the same statements, so it is ignored for the same reason --
+# otherwise running the builder leaves redistributable third-party text staged in the curated loader
+# directory, where the rest of the files ARE tracked and it would not look out of place.
+#
+# The `.manifest.json` sidecars are ignored too, for a DIFFERENT reason: they are pure provenance
+# (row counts, sha256, transformations, no statements), but `source.path` records the raw input as an
+# ABSOLUTE path, so committing one bakes in whoever's checkout built it. Make that path
+# repo-relative in build_benchmarks.py and these three lines can come back out.
+src/harness/datasets/curated/beyondaime_2025.json
+src/harness/datasets/curated/beyondaime_2025.manifest.json
+src/harness/datasets/curated/frontierscience_olympiad_strip.json
+src/harness/datasets/curated/frontierscience_olympiad_strip.manifest.json
+src/harness/datasets/curated/imo_answerbench_400.json
+src/harness/datasets/curated/imo_answerbench_400.manifest.json
+# Third-party benchmark statements and golds, rebuilt by `python data_curation/fetch_data.py` (run from
+# src/) from pinned Hugging Face revisions. The *.idx.json and *.manifest.json beside them stay tracked.
+src/harness/datasets/aime_2024.json
+src/harness/datasets/aime_2025.json
+src/harness/datasets/aime_2026.json
+src/harness/datasets/hmmt_feb_2023.json
+src/harness/datasets/hmmt_feb_2024.json
+src/harness/datasets/hmmt_feb_2025.json
+src/harness/datasets/hmmt_feb_2026.json
+src/harness/datasets/hmmt_nov_2025.json
+src/harness/datasets/acereason_eval_60.json
+src/harness/datasets/subsample/acereason_1k.json
+src/harness/datasets/curated/aime_validation_v1.json
+src/harness/datasets/curated/hmmt_validation_v1.json
+src/harness/datasets/curated/pooled_aime_hmmt_238.json
+src/harness/datasets/curated/acereason60_indomain_v2.json
+# fetch_data.py's atomic-write temporaries, left behind only if it is killed mid-write
+src/harness/datasets/**/.*.tmp
+# Per-rollout strategy corpora reach hundreds of MB and regenerate in minutes. The small
+# seed_stats.json they derive IS tracked.
+src/**/strategy_corpus.jsonl
+
+# --- caches and tool state ---------------------------------------------------
+__pycache__/
+*.py[co]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.agents/
+.codex/
+.claude/
+/build
+
+# --- the paper itself, kept alongside the code but not tracked ---------------
+*.pdf
+
+# Scratch planning notes. These tend to carry absolute paths and unrelated work, and being untracked is
+# not protection, since `git add -A` would stage them.
+/goal.md
+
+# Slurm's default stdout lands beside the submission directory, so the README's own
+# `sbatch src/tests/smoke_rl.sh` drops these in the repo root. They hold node names and absolute paths.
+# Unanchored on purpose: submitting from src/ puts them one level down.
+slurm-*.out

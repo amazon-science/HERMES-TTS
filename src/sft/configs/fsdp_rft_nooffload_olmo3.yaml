@@ -1,0 +1,37 @@
+# accelerate FSDP config for RFT full fine-tuning of allenai/Olmo-3-7B-Instruct on 8x A100-40GB.
+# IDENTICAL to fsdp_rft_nooffload.yaml (the config the mh4 arm-4 run used) EXCEPT
+# fsdp_transformer_layer_cls_to_wrap: Qwen3DecoderLayer -> Olmo3DecoderLayer, the only
+# model-family-dependent field. Class name verified against transformers 5.14.1
+# (transformers.models.olmo3.modeling_olmo3.Olmo3DecoderLayer); Olmo 3 is a plain text-only
+# Olmo3ForCausalLM, so there is no second tower to wrap.
+#
+# MEMORY ARITHMETIC (7.30B params, vocab 100,278), 8-way FULL_SHARD:
+#   optimizer fp32 master+m+v  7.30e9 * 12 / 8 = 10.9 GB/GPU
+#   params+grads bf16          7.30e9 *  4 / 8 =  3.6 GB/GPU
+#   chunked-CE logits          256 * 100278 * 4 =  0.10 GB   (TRL loss_type chunked_nll)
+#   -> 14.7 GB/GPU before activations; Qwen3-4B measured ~21 GB/GPU total on this recipe, so
+#      ~25-29 GB expected, which fits 40 GB with headroom.
+# Offload stays OFF for the same reason as the Qwen RFT arms: RFT has no resident reference model.
+# Do NOT fall back to configs/fsdp.yaml: it wraps Qwen3DecoderLayer, so it would wrap NOTHING on an
+# Olmo model, i.e. no sharding and a guaranteed OOM.
+compute_environment: LOCAL_MACHINE
+distributed_type: FSDP
+downcast_bf16: 'no'
+machine_rank: 0
+main_training_function: main
+mixed_precision: bf16
+num_machines: 1
+num_processes: 8
+rdzv_backend: static
+same_network: true
+use_cpu: false
+fsdp_config:
+  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP
+  fsdp_transformer_layer_cls_to_wrap: Olmo3DecoderLayer
+  fsdp_sharding_strategy: FULL_SHARD
+  fsdp_state_dict_type: FULL_STATE_DICT
+  fsdp_offload_params: false
+  fsdp_use_orig_params: true
+  fsdp_cpu_ram_efficient_loading: true
+  fsdp_sync_module_states: true
+  fsdp_activation_checkpointing: true

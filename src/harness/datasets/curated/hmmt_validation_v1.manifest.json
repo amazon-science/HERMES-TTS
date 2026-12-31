@@ -1,0 +1,120 @@
+{
+  "answer_reviews": {
+    "path": "data_curation/decisions/hmmt_validation_v1.answer_reviews.json",
+    "sha256": "96b56cb51e9a282234c9ac1f3dccb79e5698330fc76a80c15e42805d7ea7ffd3"
+  },
+  "counts": {
+    "corrections_by_field": {
+      "answer": 2,
+      "problem": 17
+    },
+    "excluded_by_reason": {
+      "Content duplicate of Reasoning Cache Stage-I training row 1620.": 1,
+      "Essential arrangement diagram is absent.": 1,
+      "Proof-style multi-answer problem is incompatible with final-answer-only grading.": 1,
+      "Proof-style problem is incompatible with final-answer-only grading.": 2
+    },
+    "input_by_source": {
+      "hmmt_feb_2023": 30,
+      "hmmt_feb_2024": 30,
+      "hmmt_feb_2025": 30,
+      "hmmt_feb_2026": 33,
+      "hmmt_nov_2025": 30
+    },
+    "output_by_split": {
+      "hmmt_feb_2023": 29,
+      "hmmt_feb_2024": 29,
+      "hmmt_feb_2025": 30,
+      "hmmt_feb_2026": 30,
+      "hmmt_nov_2025": 30
+    },
+    "output_by_topic": {
+      "algebra": 25,
+      "combinatorics_probability": 49,
+      "geometry": 48,
+      "number_theory": 26
+    }
+  },
+  "format_version": 1,
+  "name": "hmmt_validation_v1",
+  "output": {
+    "path": "staged_training/inference/datasets/curated/hmmt_validation_v1.json",
+    "rows": 148,
+    "sha256": "efcbc2b96b2978c6b55fe4f7142917dab2da681f304ba5e315878f2524922494"
+  },
+  "policy": {
+    "path": "data_curation/policies/hmmt_validation_v1.policy.json",
+    "sha256": "413aa68e68e6404e85663292641c9328989dba5b047df46a06098d6b971a6256"
+  },
+  "references": [
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/reasoning_cache_stage1_train_clean.parquet",
+      "rows": 5496,
+      "sha256": "c50fc2f193ea0035401bbcbff8c1e92740d799eb7bcb5bfab127fcf1cb8cce21"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/acereason_rc7k_clean.parquet",
+      "rows": 7212,
+      "sha256": "7df150b74511f021b9b26ae17c54ede09cf190a3d50201a53ffcaf3fc7996fd0"
+    },
+    {
+      "kind": "parquet",
+      "path": "staged_training/rl/data/acereason_940_train.parquet",
+      "rows": 940,
+      "sha256": "569fc34bda71939fd9ffb9a9c3de9659ec98e1c8d0175033ece0e820e7870e7a"
+    }
+  ],
+  "settings": {
+    "canonical_id": "SOURCE_NAME:SOURCE_ID",
+    "deduplication": "reject NFKC/case/whitespace or reviewed alphanumeric prompt matches",
+    "reference_leakage": "error",
+    "source_order_preserved": true,
+    "unreviewed_quality_flags": "error"
+  },
+  "sources": [
+    {
+      "name": "hmmt_feb_2023",
+      "path": "staged_training/inference/datasets/archive/2026-08-01_pre_rc_cleanup/hmmt_feb_2023.json",
+      "rows": 30,
+      "sha256": "4587d77afacb84b2dfef8b6ff71f700fbf8471e416375def19d331e1fcfbabda"
+    },
+    {
+      "name": "hmmt_feb_2024",
+      "path": "staged_training/inference/datasets/hmmt_feb_2024.json",
+      "rows": 30,
+      "sha256": "1422ddd81788faaaab59ec8c32f10173f6027a0cbe6b04062224395bc440e9f9"
+    },
+    {
+      "name": "hmmt_feb_2025",
+      "path": "staged_training/inference/datasets/hmmt_feb_2025.json",
+      "rows": 30,
+      "sha256": "3c83045a3b18591bfba5aaf88ac9d49aaac13d40d9babbfa9b402b639a110b60"
+    },
+    {
+      "name": "hmmt_nov_2025",
+      "path": "staged_training/inference/datasets/hmmt_nov_2025.json",
+      "rows": 30,
+      "sha256": "28b91abc06f1b14a3b0dd010eb0c90abe3ed0cec923132d733ebce068ee9c30b"
+    },
+    {
+      "name": "hmmt_feb_2026",
+      "path": "staged_training/inference/datasets/archive/2026-08-01_pre_rc_cleanup/hmmt_feb_2026.json",
+      "rows": 33,
+      "sha256": "cb5443ee3b16df167b701ab458f33ea606c572ee1d4a5ff19ad0ec1677a578f7"
+    }
+  ],
+  "summary": {
+    "annotations": 148,
+    "answer_reviews": 148,
+    "corrections": 19,
+    "excluded_rows": 5,
+    "input_rows": 153,
+    "loose_duplicate_groups": 0,
+    "normalized_duplicate_groups": 0,
+    "output_rows": 148,
+    "quality_reviews": 1,
+    "reference_leakage_rows": 0
+  }
+}

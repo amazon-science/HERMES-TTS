@@ -1,0 +1,40 @@
+# Family-transfer arm: the mh4 arm-4 RFT recipe, unchanged, on allenai/Olmo-3-7B-Instruct.
+#
+# A VERBATIM copy of configs/mh4_arm4_mixed_all.yaml -- the recipe behind mh4_arm4_mixed_all_s0/
+# checkpoint-684, the Stage II init -- with exactly two lines changed: `model` and `run_name`.
+# `data_dir` is the arm-4 value verbatim, so the byte-identical dataset is read in place. Every other
+# knob, including common.yaml and the TRL defaults it does not set (loss_type chunked_nll,
+# truncation_mode keep_start, padding_free false, shuffle_dataset false, weight_decay 0,
+# adamw_torch_fused, max_grad_norm 1.0), resolves identically because the same train.py performs the
+# same merge.
+#
+# Data: 5,466 rows, 84,692,317 bytes, md5 b3eb92d9de712373db129510b17bd0d8,
+#       sha256 087af72a821ad7a514cbd9005cf5e9c34dae0a9789eeecca1959a52b224b93c3.
+# 5466 rows / effective batch 32 = 170.8 -> 171 steps/epoch, so epoch 4 = step 684, the SAME
+# checkpoint index as the shipped Qwen artifact. That parity is the point.
+#
+# WHY `model` IS A LOCAL DIRECTORY, NOT "allenai/Olmo-3-7B-Instruct".
+# Assistant-only loss needs {% generation %} markers in the chat template. TRL's
+# get_training_chat_template patches Qwen3 and Gemma 3 automatically but REFUSES Olmo 3
+# ("patching is not supported for this template"), so train.py's ensure_generation_markers() would
+# abort. sft/build_olmo3_model_dir.py therefore assembles the released snapshot with the
+# hand-marked template substituted (weights symlinked, so it costs kilobytes). The marking is
+# verified byte-identical in render and exact in mask coverage by
+# build_olmo3_training_tokenizer.py over all 5,466 rows. With that directory,
+# ensure_generation_markers() is a verified no-op and train.py needs no modification.
+#
+# Launch with `accelerate launch --config_file configs/fsdp_rft_nooffload_olmo3.yaml` (wraps Olmo3DecoderLayer).
+method: rft
+run_name: olmo3_7b_it_mh4arm4
+# Where build_olmo3_model_dir.py writes by default. Relative to sft/, like every other path here.
+model: outputs/olmo3/model_marked/Olmo-3-7B-Instruct
+train_file: train_rft_root.jsonl
+assistant_only_loss: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-5
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+num_train_epochs: 5
+save_strategy: epoch
+data_dir: outputs/datasets/mh4_arm4_mixed_all

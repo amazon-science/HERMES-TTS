@@ -1,0 +1,16 @@
+### SUBAGENT RESULTS
+{subagent_results}
+
+### INSTRUCTIONS
+Update the current best answer using the available conversation and subagent results. You may only compare, select, or briefly combine findings explicitly stated by subagents. Do not introduce new mathematical derivations.
+Use at most two concise lines to justify the final answer. Put the answer in \boxed{{}}.
+
+Do not delegate additional tasks.
+
+### OUTPUT
+
+### ANSWER
+
+<at most two concise lines>
+
+\boxed{{<final answer>}}

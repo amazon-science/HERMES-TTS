@@ -1,0 +1,16 @@
+# mh4 RFT arm: mh4_arm3_mixed_matched. Data = judge-labelled, strategy-balanced AceReason-1K winners
+# (2733/teacher, all three search strategies matched within teacher, L1/L2 matched, <=4 per problem).
+# Recipe: lr 1e-5, effective batch 32 (1 x 4 x 8), cosine + warmup_ratio 0.1, 5 epochs, ckpt per epoch.
+# Token matching across arms 1-3 keeps the training dose identical across them.
+method: rft
+run_name: mh4_arm3_mixed_matched
+train_file: train_rft_root.jsonl
+assistant_only_loss: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-5
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+num_train_epochs: 5
+save_strategy: epoch
+data_dir: outputs/datasets/mh4_arm3_mixed_matched

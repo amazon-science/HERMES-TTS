@@ -1,0 +1,138 @@
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+WHICH LICENCE COVERS WHAT
+-------------------------
+Code and documentation ORIGINAL TO THIS REPOSITORY are released under the Creative
+Commons Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0), whose full
+text is in LICENSE. That is everything outside third_party/, released for academic and
+scientific reproducibility of the associated publication.
+
+third_party/verl/ is NOT covered by LICENSE and is NOT relicensed. It is a vendored copy
+of the volcengine/verl project (https://github.com/volcengine/verl),
+Copyright 2023-2024 Bytedance Ltd. and/or its affiliates, under the Apache License,
+Version 2.0 -- see third_party/verl/LICENSE and third_party/verl/Notice.txt, both
+preserved. Individual files there additionally carry copyright of the SGLang Team,
+ModelBest Inc. and Meituan Ltd. Our nine modifications to that tree are listed in
+third_party/verl/OUR_PATCHES.md and remain under Apache-2.0; we could not place them
+under a NonCommercial licence even if we wanted to.
+
+Third-party datasets are not redistributed and are covered by neither licence; see
+THIRD-PARTY DATA below, where each remains subject to the terms of its own source.
+
+PROJECT PAGE ASSETS
+-------------------
+The project page lives on the docs branch, whose NOTICE covers the third-party assets it
+references.
+
+assets/hermes_harness.gif is ours: a frame-by-frame rendering of the project page's own
+harness figure, and so covered by LICENSE.
+
+APACHE-2.0 CODE ADAPTED INTO THIS REPOSITORY
+--------------------------------------------
+Three files original to this repository are adaptations of Apache-2.0 work rather than
+independent implementations. Apache-2.0 §4 permits distributing such adaptations under
+different terms -- which is what CC BY-NC 4.0 is here -- provided attribution and notices
+are retained, so these are recorded for that reason and not merely as courtesy:
+
+  * src/sft/collator.py -- `AssistantMaskedPreferenceCollator` follows TRL's
+    `DataCollatorForPreference`, and `tokenize_pair_with_masks` follows TRL's
+    `extract_prompt`, with assistant-only masking added. TRL (huggingface/trl),
+    Apache-2.0, Copyright The HuggingFace Team.
+  * src/sft/trainer_ext.py -- the logging override follows TRL's `DPOTrainer.log`. Same
+    licence and holder.
+  * src/rl/ray_bootstrap.py -- `run_grpo` and the trainer construction are adapted from
+    verl's `recipe/dapo/main_dapo.py` (`run_ppo` / `TaskRunner.run`). Apache-2.0,
+    Copyright 2023-2024 Bytedance Ltd. and/or its affiliates.
+
+THIRD-PARTY DEPENDENCIES
+------------------------
+The three pinned dependency sets (src/requirements.lock.txt,
+src/requirements-unified.lock.txt, src/requirements-bedrock.txt) are mostly permissive
+(Apache-2.0 / BSD / MIT), but not entirely. This is not a legal review; it records what
+the installed package metadata declares, so that a reader can start from facts:
+
+  LGPL        pebble, frozendict, pycountry, soxr
+  MPL-2.0     certifi, tqdm (MPL-2.0 AND MIT),
+              orjson (MPL-2.0 AND (Apache-2.0 OR MIT))
+  Proprietary the NVIDIA CUDA wheels that torch and vllm pull in
+              (nvidia-*, cuda-*; LicenseRef-NVIDIA-*), ~39 across the two lock files
+
+Of those, exactly one is imported by code in this repository; the rest arrive as
+transitive dependencies of torch, vllm, ray and datasets, and nothing here imports them:
+
+  Pebble (https://github.com/noxdafox/pebble), LGPL, at src/harness/evaluation.py.
+
+`grade_records` uses its process pool to run the answer grader with a per-task timeout
+and to recycle a worker that a timeout kills -- behaviour the standard library's
+ProcessPoolExecutor does not provide, and load-bearing here because math_verify's own
+timeouts are disabled. This puts it on the RL reward path as well as offline
+evaluation (rl/inline_reward_manager.py and rl/delegation_agent_loop.py both call
+grade_records). Pebble is neither vendored nor modified: it is an ordinary installed
+dependency used through its public API. A user who must avoid LGPL code has one import
+to replace.
+
+THIRD-PARTY DATA
+----------------
+This repository does not redistribute the benchmark and training data it uses.
+src/data_curation/fetch_data.py downloads the competition-mathematics problem statements
+and gold answers from the repositories below, at the commits pinned in
+src/data_curation/fetch_data.lock.json, and rebuilds the files listed beside each under
+src/harness/datasets/. src/data_curation/build_reasoning_cache_release.py --download
+fetches the RL training set at the commit pinned in
+src/rl/data/reasoning_cache_stage1_official.manifest.json. These data are not ours and
+are not covered by this project's licence; each remains subject to the terms of its
+source. The HuggingFace entries below are re-uploads, not the rights holder -- AIME and
+HMMT problems originate with the Mathematical Association of America and Harvard-MIT
+Mathematics Tournament respectively.
+
+  HuggingFaceH4/aime_2024                aime_2024.json
+  yentinglin/aime_2025                   aime_2025.json
+  MathArena/aime_2026                    aime_2026.json
+  MathArena/hmmt_feb_2023                hmmt_feb_2023.json
+  MathArena/hmmt_feb_2024                hmmt_feb_2024.json
+  MathArena/hmmt_feb_2025                hmmt_feb_2025.json
+  MathArena/hmmt_feb_2026                hmmt_feb_2026.json
+  MathArena/hmmt_nov_2025                hmmt_nov_2025.json
+  nvidia/AceReason-Math                  acereason_eval_60.json,
+                                         curated/acereason60_indomain_v2.json,
+                                         subsample/acereason_1k.json
+  HerrHruby/RCT-4B-RL-Stage-I            src/rl/data/ (see that dir's manifests)
+    (formerly HerrHruby/acemath_rl_4b_inst_hard)
+
+fetch_data.py derives the AIME, HMMT and AceReason panels under
+src/harness/datasets/curated/ from the above with our corrections, exclusions and
+recomputed golds. In place of these data, the repository ships only our indices
+(*.idx.json), decisions (src/data_curation/decisions/), policies
+(src/data_curation/policies/) and manifests, which select, correct and pin them.
+Text derived from the AIME and HMMT statements remains in two places:
+  * the corrections in the policies quote the passages they change; the correction to
+    aime_2024:70 rewrites nearly the whole statement and so quotes both its re-uploaded
+    and its corrected wording;
+  * curated/strategy_stress_v4c.json holds our 88 synthetic problems, composed from AIME
+    and HMMT seed problems and reworded by an LLM.
+
+src/benchmarks/official_judge.py reproduces two evaluation-judge prompts verbatim from
+their source papers -- IMO-AnswerBench (arXiv 2511.01846 App. A.5) and
+FrontierScience-Olympiad (arXiv 2601.21165 App. B). Those prompts are their authors',
+quoted so that each panel is graded by its own published protocol, and are not covered
+by this licence.
+
+src/harness/scaffold_common.py reproduces prompts from two further papers, for the
+comparator harnesses the paper evaluates against:
+  * RSA -- Recursive Self-Aggregation (arXiv 2509.26626), CC BY 4.0.
+  * DSM -- DeepSeekMath-V2 (arXiv 2511.22570); the reference implementation at
+    github.com/deepseek-ai/DeepSeek-Math-V2 is Apache-2.0, and the rubric, generation,
+    verification and refinement prompts there, plus the parsing helpers noted in that
+    file, derive from it.
+Where our wording departs from a published prompt, the deviation is noted at the point
+of use in that file.
+
+src/meta_harness/library.py's L3 harnesses are our own REIMPLEMENTATIONS of three further
+prior methods, against our harness interface rather than from the authors' code. No code
+or prompt text is taken from them; they are named here because the paper evaluates them
+as anchors and a reader should know whose ideas they are:
+  * SPIRAL -- Hamid et al., "SPIRAL: Learning to search and aggregate", 2026,
+    arXiv:2606.23595.
+  * RAO (Recursive Agent Optimization) -- Gandhi et al., "Recursive agent optimization",
+    2026, arXiv:2605.06639.
+  * Reasoning Cache -- Wu et al., 2026.

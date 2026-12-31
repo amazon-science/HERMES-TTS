@@ -1,0 +1,22 @@
+# Agent-loop registry for the Hermes curriculum recipe.
+#
+# verl resolves the agent-loop class from a CONFIG POINTER: every AgentLoopWorker process reads
+# `actor_rollout_ref.rollout.agent.agent_loop_config_path` and registers each entry in that yaml
+# into verl's agent-loop registry. `agent_name` is then a per-row column defaulting to
+# `rollout.agent.default_agent_loop`.
+#
+# A registry FILE rather than a driver-side import, because the driver's `import
+# delegation_agent_loop` registers only inside the driver process; the AgentLoopWorkers are separate
+# Ray actors.
+#
+# `_target_` is a plain import FQDN consumed by hydra.utils.instantiate. The entrypoint prepends
+# `rl/` to PYTHONPATH in the Ray runtime_env, so `rl/curriculum/` is importable as the top-level
+# package `curriculum` and this resolves in every worker. `curriculum/__init__.py` additionally
+# re-inserts `rl/` on sys.path, so the absolute `from harness.base import ...` and
+# `from delegation_agent_loop import ...` imports inside the package work from any CWD.
+#
+# `name` is what `default_agent_loop` must be set to. It is deliberately not "delegation": distinct
+# names mean a half-switched config fails the registry assertion instead of silently running a
+# different harness.
+- name: delegation_curriculum
+  _target_: curriculum.agent_loop.CurriculumDelegationAgentLoop
