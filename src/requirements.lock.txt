@@ -374,7 +374,7 @@ partial-json-parser==0.2.1.1.post7
     # via vllm
 peft==0.19.1
     # via verl
-pillow==12.3.0
+pillow==13.0.0
     # via
     #   mistral-common
     #   qwen-vl-utils
