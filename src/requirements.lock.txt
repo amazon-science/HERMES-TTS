@@ -550,7 +550,7 @@ sentry-sdk==2.64.0
     #   wandb
 setproctitle==1.3.7
     # via vllm
-setuptools==79.0.1
+setuptools==84.1.0
     # via
     #   tensorboard
     #   torch
