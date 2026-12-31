@@ -419,7 +419,7 @@ py-cpuinfo==9.0.0
     # via vllm
 py-spy==0.4.2
     # via ray
-pyarrow==24.0.0
+pyarrow==26.0.1
     # via
     #   datasets
     #   verl
