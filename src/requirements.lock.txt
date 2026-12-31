@@ -595,7 +595,7 @@ tokenizers==0.22.2
     # via
     #   transformers
     #   vllm
-torch==2.8.0+cu128
+torch==2.13.0
     # via
     #   accelerate
     #   compressed-tensors
