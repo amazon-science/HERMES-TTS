@@ -684,7 +684,7 @@ uvloop==0.22.1
 # third_party/verl by setup_env.sh (step 3). A `./verl` local-path requirement used to sit here,
 # from before the move into third_party/, and it made `uv pip install -r` abort before installing
 # anything at all -- the first command in the README.
-virtualenv==21.6.0
+virtualenv==21.14.13
     # via ray
 vllm==0.11.0
     # via
