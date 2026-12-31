@@ -494,7 +494,7 @@ pyzmq==27.1.0
     # via vllm
 qwen-vl-utils==0.0.14
     # via -r requirements.in
-ray==2.56.0
+ray==2.57.0
     # via
     #   verl
     #   vllm
